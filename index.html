@@ -6,197 +6,204 @@
 <title>Oppam Who's Who</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE warm, practical: a colleague checking their spot on the day
-   IDEA the event lanyard badge plus the printed team list taped at the help desk
-   PICTURE your own badge card at the top: name, role, what it means, who you report to
-   COLOUR white, Oppam navy ink, sun yellow for "you", one colour per area as bands and dots
+/* VOICE warm and personal, kept minimal
+   IDEA the lanyard badge handed out at the registration desk, plus the team list pinned beside it
+   PICTURE the hanging badge: strap, clip, area-coloured head, your name, role and a line written for that role
+   COLOUR white paper, Oppam blue strap, navy ink, XandY sun for "you", one colour per area
    TYPE Rubik for names and headings, Figtree for text
-   LAYOUT phone: title, search, your badge, area chips, team lists; laptop: badge sticky left, lists right */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12152b);--ink:light-dark(#1f2447,#eef0fa);--mute:light-dark(#5f6480,#a9aec8);--line:light-dark(#e4e6ef,#2c3156);--tint:light-dark(#f5f6fa,#1b1f3b);--navy:#262c5c;--sun:#fac511}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT phone: headline, search, your badge, area chips, list; laptop: headline, search and list left, badge sticky right */
+:root{color-scheme:light;--ink:#1f2447;--mute:#5f6480;--line:#e3e5ee;--paper:#fff;--tint:#f5f6fa;--blue:#3a57a8;--navy:#262c5c;--sun:#fac511}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:Rubik,Figtree,sans-serif;margin:0;letter-spacing:-.015em;line-height:1.15}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Rubik,Figtree,sans-serif;margin:0;letter-spacing:-.015em;line-height:1.1}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
-.top{background:var(--navy);color:#fff;padding:14px 0 18px}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand img{height:30px;width:auto;display:block}
-.brand .xy{height:24px;background:#fff;border-radius:6px;padding:3px 6px}
-.top h1{font-size:clamp(28px,6vw,40px);margin-top:14px}
-.top p{margin:4px 0 0;color:#c9cdea;font-size:15px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0 0}
-.search{position:relative}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute)}
-.search input{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--tint);color:var(--ink);font:inherit;font-size:16px;padding:0 44px 0 44px}
-.search input:focus{outline:none;border-color:#3a57a8;background:var(--bg)}
-.clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--mute);font-size:22px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:16px 4px}
+.top .op{height:46px}
+.top .xy{height:28px}
+.grid{display:grid;gap:24px;padding-block:14px 40px}
+@media(min-width:920px){.grid{grid-template-columns:minmax(0,1fr) 370px;gap:56px;align-items:start}.side{position:sticky;top:16px;order:2}}
+h1{font:800 clamp(34px,7vw,56px)/1.02 Rubik,sans-serif;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{margin:10px 0 0;color:var(--mute);font-size:17px;max-width:34em}
+.search{position:relative;margin-top:18px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute)}
+.search input{width:100%;height:56px;border-radius:12px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:17px;padding:0 48px 0 48px}
+.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 3px 0 var(--blue)}
+.clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--mute);font-size:24px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none;position:sticky;top:0;background:var(--paper);z-index:4}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip small{font-weight:500;opacity:.7}
-.main{display:grid;gap:22px;padding-block:18px 40px}
-@media(max-width:899px){body.searching .side{display:none}}
-@media(min-width:900px){.main{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}.side{position:sticky;top:132px}}
-/* badge */
-.badge{position:relative;border-radius:18px;background:var(--bg);border:1.5px solid var(--line);overflow:hidden;box-shadow:0 1px 0 var(--line)}
-.strap{height:10px;background:var(--c,#3a57a8)}
-.badge .in{padding:16px 18px 18px}
-.slot{width:46px;height:8px;border-radius:6px;background:var(--line);margin:10px auto 0}
-.who{display:flex;gap:14px;align-items:center}
-.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 17px Rubik,sans-serif;background:var(--s);color:var(--t)}
-.av.big{width:60px;height:60px;font-size:21px}
-.who h2{font-size:24px}
-.lvl{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--s);color:var(--t);margin-top:4px}
-.you{background:var(--sun);color:var(--navy)}
-.duty{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
-.duty h3{font-size:18px}
-.duty .tm{font-size:14px;color:var(--mute);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
-.msg{margin:10px 0 0;font-size:16px;line-height:1.5}
-.k{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px;text-align:left}
-.pill .av{width:30px;height:30px;font-size:12px}
-.pill:hover{background:var(--tint)}
-.empty{padding:18px;border-radius:18px;border:1.5px dashed var(--line);background:var(--tint)}
-.empty h2{font-size:21px}
-.empty p{margin:6px 0 0;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
-.btn.y{background:var(--sun);border-color:var(--sun);color:var(--navy)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-/* lists */
-.area{margin-bottom:26px}
-.ah{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:6px}
-.ah h2{font-size:22px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.area{margin-top:22px}
+.ah{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:3px solid var(--c);padding-bottom:6px}
+.ah h2{font-size:21px}
 .ah span{color:var(--mute);font-size:14px;white-space:nowrap}
-.team h3{font-size:15px;font-weight:600;color:var(--mute);margin:14px 0 4px;display:flex;align-items:center;gap:8px}
-.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left}
+h3.team{font:600 14px Figtree,sans-serif;color:var(--t);margin:14px 0 2px;letter-spacing:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left}
 .row:hover{background:var(--tint)}
-.row .av{width:40px;height:40px;font-size:14px}
-.row b{display:block;font-weight:700;font-size:16px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px Rubik,sans-serif;background:var(--s);color:var(--t)}
+.row b{display:block;font-weight:700}
 .row small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
-.row .tag{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--t);background:var(--s);padding:2px 8px;border-radius:6px;white-space:nowrap}
-.row.me{background:color-mix(in srgb,var(--sun) 18%,transparent)}
-.none{padding:24px 6px;color:var(--mute)}
-/* sheet */
-.scrim{position:fixed;inset:0;background:rgba(10,12,30,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.mk{margin-left:auto;flex:none;font:700 12px/1 Figtree,sans-serif;padding:5px 8px;border-radius:6px;background:var(--navy);color:#fff;white-space:nowrap}
+.mk.you{background:var(--sun);color:var(--navy)}
+.row.me{background:#fff8dc}
+.none{padding:24px 4px;color:var(--mute)}
+.lanyard{display:flex;flex-direction:column;align-items:center;width:100%;max-width:370px;margin-inline:auto}
+.strap{width:46px;height:70px;background:var(--blue);position:relative;overflow:hidden;display:flex;justify-content:center}
+.strap::before,.strap::after{content:"";position:absolute;top:0;bottom:0;border-left:1.5px dashed rgba(255,255,255,.45)}
+.strap::before{left:5px}
+.strap::after{right:5px}
+.strap span{writing-mode:vertical-rl;font:700 11px/46px Rubik,sans-serif;color:rgba(255,255,255,.75);letter-spacing:.08em;white-space:nowrap}
+.clip{width:62px;height:22px;border-radius:7px;background:linear-gradient(#eceef4,#a7acbd);border:1.5px solid #8b90a3;position:relative;z-index:2;margin-top:-2px}
+.badge{width:100%;background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 3px 0 var(--ink);margin-top:-8px;position:relative}
+.bh{background:var(--c);color:#fff;padding:28px 18px 52px;position:relative}
+.bh .slot{position:absolute;left:50%;top:10px;width:52px;height:10px;margin-left:-26px;border-radius:6px;background:var(--paper)}
+.bh .hr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bh img{height:34px}
+.bh .dv{font-size:13px;font-weight:700;text-align:right;line-height:1.25}
+.ph{width:92px;height:92px;border-radius:50%;margin:-46px auto 0;position:relative;display:grid;place-items:center;font:800 32px Rubik,sans-serif;color:var(--t);background:var(--s);border:5px solid var(--paper);box-shadow:0 0 0 2px var(--c)}
+.bb{text-align:center;padding:10px 18px 0}
+.nm{font:800 clamp(26px,4vw,32px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.rl{display:inline-block;margin-top:10px;font:600 16px/1.25 Rubik,sans-serif;color:var(--t);background:var(--s);padding:7px 14px;border-radius:8px}
+.tm{margin-top:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.cap{margin:14px 4px 0;font-size:15px;line-height:1.55;color:#3d4263}
+.cap::before{content:"\201C";display:block;font:800 40px/.55 Rubik,sans-serif;color:var(--c);margin:10px 0 6px}
+.more{margin-top:14px;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+.more .rl{font-size:14px;padding:5px 10px;margin:0}
+.more .tm{display:inline;margin-left:6px}
+.more p{margin:6px 0 0;font-size:14px;color:#3d4263}
+.stub{position:relative;margin-top:18px;border-top:2px dashed #c9ccdc;padding:12px 18px 14px;text-align:left}
+.stub::before,.stub::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.stub::before{left:-12px}
+.stub::after{right:-12px}
+.k{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 6px}
+.marks{margin-bottom:4px}
+.marks .mk{margin:0 4px 0 0;display:inline-block}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:3px 12px 3px 3px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:14px}
+.pill .av{width:30px;height:30px;font-size:11px}
+.pill:hover{background:var(--tint)}
+.acts{display:flex;justify-content:center;gap:8px;padding:4px 18px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;font-weight:600;font-size:15px}
+.btn.y{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.brand{display:flex;justify-content:center;align-items:center;gap:8px;padding:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.brand img{height:20px}
+.stripe{display:grid;grid-template-columns:3fr 1fr 1fr;height:8px}
+.demo .nm,.demo .rl{color:#aeb2c6}
+.demo .rl{background:var(--tint)}
+@media(max-width:919px){.side.blank{display:none}body.searching .side{display:none}}
+@media(prefers-reduced-motion:no-preference){.swing{transform-origin:50% 0;animation:sw 1.2s ease-out 1}@keyframes sw{0%{transform:rotate(3deg)}45%{transform:rotate(-1.5deg)}75%{transform:rotate(.5deg)}100%{transform:rotate(0)}}}
+.scrim{position:fixed;inset:0;background:rgba(20,24,52,.5);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:88svh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
-.sheet.on{transform:none}
-@media(min-width:700px){.sheet{left:50%;right:auto;width:560px;margin-left:-280px;bottom:24px;border-radius:20px;max-height:84svh}}
-.grab{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:10px 12px 4px 18px;z-index:1}
-.grab span{width:40px;height:5px;border-radius:4px;background:var(--line)}
-.x{width:44px;height:44px;border:0;border-radius:10px;background:var(--tint);cursor:pointer;font-size:22px}
-.sheet .badge{border:0;box-shadow:none;border-radius:0}
-.foot{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:90svh;overflow:auto;background:var(--tint);border-radius:20px 20px 0 0;transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s;padding:0 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet.on{transform:none;visibility:visible;transition:transform .25s ease}
+@media(min-width:700px){.sheet{left:50%;right:auto;width:440px;margin-left:-220px;bottom:20px;border-radius:20px;max-height:88svh}}
+.grab{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 0 0;z-index:3}
+.x{width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font-size:22px}
+.sheet .lanyard{margin-top:-30px}
+.foot{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-block:16px 28px}
 .foot img{height:22px}
 @media(prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="brand"><img src="oppam-logo-white.png" alt="Oppam"><img class="xy" src="xandy-logo.png" alt="XandY Learning"></div>
-  <h1>Who's Who at Oppam</h1>
-  <p id="sum"></p>
-</div></header>
-<div class="bar"><div class="wrap">
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search a name, role or team" autocomplete="off" aria-label="Search people"><button class="clr" id="clr" aria-label="Clear search" hidden>×</button></div>
-  <div class="chips" id="chips" role="toolbar" aria-label="Areas"></div>
-</div></div>
-<main class="wrap main">
+<header class="wrap top"><img class="op" src="oppam-logo.png" alt="Oppam · XandY Family Meet"><img class="xy" src="xandy-logo.png" alt="XandY Learning"></header>
+<main class="wrap grid">
   <aside class="side" id="mine"></aside>
-  <section id="list" aria-live="polite"></section>
+  <div>
+    <h1>Collect your <em>Oppam</em> badge</h1>
+    <p class="lede">Search your name to see your role, who you report to and your team.</p>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Your name, a role or a team" autocomplete="off" aria-label="Search people"><button class="clr" id="clr" aria-label="Clear search" hidden>×</button></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Areas"></div>
+    <section id="list" aria-live="polite"></section>
+  </div>
 </main>
-<footer class="wrap foot"><img src="xandy-logo.png" alt="XandY Learning"><span>Oppam · XandY Family Meet. Tap any name to see their role and team.</span></footer>
+<footer class="wrap foot"><img src="xandy-logo.png" alt="XandY Learning"><span>Oppam · XandY Family Meet</span></footer>
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Person details"><div class="grab"><span></span><button class="x" id="x" aria-label="Close">×</button></div><div id="sb"></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Badge"><div class="grab"><button class="x" id="x" aria-label="Close">×</button></div><div id="sb"></div></div>
 <script>
 {
 const ROWS=[["Roshan K", "Event Head", "Oppam – All teams", "", "Event Head", "", "Marketing", "All divisions"], ["Faiez Ahammed", "Registration In-Charge", "Registration", "", "Section In-charge", "Event Head", "Product", "Arrival Section"], ["Vachan Girish", "Registration Desk Supervisor", "Registration", "", "Team Lead", "Faiez Ahammed", "Product", "Arrival Section"], ["Afzina Khadeeja", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Ameena", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Fathima Jumana", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Mubashira Thasni", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Neethu", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Pavithra P", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Priyanka", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Rasmiya Asrath", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Risbana", "Registration Desk Executive", "Registration", "", "Member", "Vachan Girish", "Sales", "Arrival Section"], ["Fahmida N", "Entrance Help Desk Lead", "Help Desk – Entrance", "", "Team Lead", "Faiez Ahammed", "Sales", "Arrival Section"], ["Jifi Jose", "Entrance Help Desk Lead", "Help Desk – Entrance", "", "Team Lead", "Faiez Ahammed", "Experience", "Arrival Section"], ["Amani", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Femin", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Marishka Fathima", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Mubashira CP", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Neenu", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Nythu Nishi", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Raheena", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Yusra", "Help Desk Executive", "Help Desk – Entrance", "", "Member", "Fahmida & Jifi Jose", "Sales", "Arrival Section"], ["Savin K", "Venue Help Desk Lead", "Help Desk – Venue", "", "Section In-charge", "", "HR", "Family Meet Area"], ["Femeena PM", "Guide Team Lead – Group 1", "Help Desk – Venue", "", "Team Lead", "Savin K", "Experience", "Family Meet Area"], ["Asoora O H", "Venue Guide", "Help Desk – Venue", "", "Member", "Femeena PM", "Experience", "Family Meet Area"], ["Fahmidha Sherin", "Venue Guide", "Help Desk – Venue", "", "Member", "Femeena PM", "Experience", "Family Meet Area"], ["Fildha NV", "Venue Guide", "Help Desk – Venue", "", "Member", "Femeena PM", "Experience", "Family Meet Area"], ["Rose Mary MP", "Venue Guide", "Help Desk – Venue", "", "Member", "Femeena PM", "Experience", "Family Meet Area"], ["Sreedivya MK", "Venue Guide", "Help Desk – Venue", "", "Member", "Femeena PM", "Experience", "Family Meet Area"], ["Ziyana", "Venue Guide", "Help Desk – Venue", "", "Member", "Femeena PM", "Experience", "Family Meet Area"], ["Sabna PK", "Guide Team Lead – Group 2", "Help Desk – Venue", "", "Team Lead", "Savin K", "Experience", "Family Meet Area"], ["Asna V", "Venue Guide", "Help Desk – Venue", "", "Member", "Sabna PK", "Experience", "Family Meet Area"], ["Fathima Sharin", "Venue Guide", "Help Desk – Venue", "", "Member", "Sabna PK", "Experience", "Family Meet Area"], ["Fathimath Nihala", "Venue Guide", "Help Desk – Venue", "", "Member", "Sabna PK", "Experience", "Family Meet Area"], ["Jaseera KK", "Venue Guide", "Help Desk – Venue", "", "Member", "Sabna PK", "Experience", "Family Meet Area"], ["Jumana Jasmin", "Venue Guide", "Help Desk – Venue", "", "Member", "Sabna PK", "Experience", "Family Meet Area"], ["Shifa Rubi", "Venue Guide", "Help Desk – Venue", "", "Member", "Sabna PK", "Experience", "Family Meet Area"], ["Aswathi T", "Help Desk Executive", "Help Desk – Venue", "", "Member", "Savin K", "Sales", "Family Meet Area"], ["Hashina", "Help Desk Executive", "Help Desk – Venue", "", "Member", "Savin K", "Sales", "Family Meet Area"], ["Rushida", "Help Desk Executive", "Help Desk – Venue", "", "Member", "Savin K", "Sales", "Family Meet Area"], ["Thooja Mohan", "Help Desk Executive", "Help Desk – Venue", "", "Member", "Savin K", "Sales", "Family Meet Area"], ["Ashmil", "Stage Flow Manager", "Stage", "", "Team Lead", "Event Head", "Marketing", "Family Meet Area"], ["Primrose", "Guest Host Lead", "Stage", "", "Section In-charge", "Ashmil", "Management", "Family Meet Area"], ["Ladheedha", "Guest Host", "Stage", "", "Member", "Primrose", "Experience", "Family Meet Area"], ["Shafeer", "Guest Host", "Stage", "", "Member", "Primrose", "Product", "Family Meet Area"], ["Sharbi", "Guest Host", "Stage", "", "Member", "Primrose", "HR", "Family Meet Area"], ["Sreejith D K", "Guest Host", "Stage", "", "Member", "Primrose", "Product", "Family Meet Area"], ["Adnan E P", "Guest Hospitality Executive", "Stage", "", "Member", "Primrose", "Operations", "Family Meet Area"], ["Arunima V P", "Guest Hospitality Executive", "Stage", "", "Member", "Primrose", "HR", "Family Meet Area"], ["Cyriac Thomas", "Guest Hospitality Executive", "Stage", "", "Member", "Primrose", "Sales", "Family Meet Area"], ["Sabiq", "Guest Hospitality Executive", "Stage", "", "Member", "Primrose", "Finance", "Family Meet Area"], ["Sahad", "Stage Production Coordinator", "Stage", "", "Member", "Ashmil", "Media", "Family Meet Area"], ["Havas KV", "Stage Head", "Stage", "", "Section In-charge", "Event Head", "CEO Office", "Family Meet Area"], ["Vishnu B V", "Crowd Flow Coordinator", "Seating", "Help Desk – Entrance, Help Desk – Venue", "Section In-charge", "Havas KV", "Sales", "Family Meet Area"], ["Afther", "Seating Lead", "Seating", "", "Section In-charge", "Havas KV", "Experience", "Family Meet Area"], ["Fidha", "Seating Block Lead", "Seating", "", "Team Lead", "Afther", "Sales", "Family Meet Area"], ["Ameera Hashim", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Anshida A", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Dilna T", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Fathimathul Husna KP", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Mehjabin Sherin", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Mudra Murali", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Nihala Arshin", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Ramseena PM", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Sakiya Nasreen A", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Sruthy P", "Seating Host", "Seating", "", "Member", "Fidha", "Experience", "Family Meet Area"], ["Reshma C", "Seating Block Lead", "Seating", "", "Team Lead", "Afther", "Sales", "Family Meet Area"], ["Ahalya VK", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Ansha KP", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Anusha K", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Fathima Shirin K", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Fidha Muhammed", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Hamna K", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Jasni JH", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Shahana Mol", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Shamna P", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Shinsiya", "Seating Host", "Seating", "", "Member", "Reshma C", "Experience", "Family Meet Area"], ["Shada", "Seating Block Lead", "Seating", "", "Team Lead", "Afther", "Sales", "Family Meet Area"], ["Anjana K", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Aysha Lena", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Fathima Rasha", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Noorunisa Chokly", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Praveena S K", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Rahmath AV", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Ranjitha Krishnan R", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Samidha Begum", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Seetha Sasi", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Sonia C S", "Seating Host", "Seating", "", "Member", "Shada", "Experience", "Family Meet Area"], ["Shafaf", "Seating Block Lead", "Seating", "", "Team Lead", "Afther", "Sales", "Family Meet Area"], ["Amana B", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Aysha Nasryn", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Binsha Sharin KK", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Dhrisya Sudevan", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Fathima Dilsha", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Fathimath Riza", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Febina", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Nasreen Nazar", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Rifna Thasni", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Vardha", "Seating Host", "Seating", "", "Member", "Shafaf", "Experience", "Family Meet Area"], ["Najath", "Gifts & Awards Lead", "Gifts & Awards", "", "Section In-charge", "Havas KV", "Product", "Family Meet Area"], ["Rauf", "Guest “Token of Love” Coordinator", "Gifts & Awards", "", "Member", "Najath", "Product", "Family Meet Area"], ["Mehshan", "Student Awards Coordinator", "Gifts & Awards", "", "Member", "Najath", "Product", "Family Meet Area"], ["Reshma M", "Gift Coordinator", "Gifts & Awards", "", "Member", "Najath", "Experience", "Family Meet Area"], ["Sabna C", "Gift Coordinator", "Gifts & Awards", "", "Member", "Najath", "Experience", "Family Meet Area"], ["Basil", "Audience Engagement Host", "Stage", "", "Member", "Havas KV", "Product", "Family Meet Area"], ["Havas KV", "Audience Engagement Host", "Stage", "", "Member", "Havas KV", "CEO Office", "Family Meet Area"], ["Niyas", "Audience Engagement Host", "Stage", "", "Member", "Havas KV", "Product", "Family Meet Area"], ["Fasil KP", "Media Lead", "Media", "", "Section In-charge", "Event Head", "Media", "Family Meet Area"], ["Ankeeth Khandelwal", "Influencer Relations Lead", "Media", "", "Member", "Fasil KP", "Marketing", "Family Meet Area"], ["Adhil Ahmed", "Social Media Manager", "Media", "", "Member", "Fasil KP", "CEO Office", "Family Meet Area"], ["Afeef", "Media Crew", "Media", "", "Member", "Fasil KP", "Media", "Family Meet Area"], ["Anshid", "Media Crew", "Media", "", "Member", "Fasil KP", "Media", "Family Meet Area"], ["Anzil", "Media Crew", "Media", "", "Member", "Fasil KP", "Media", "Family Meet Area"], ["Athik", "Media Crew", "Media", "", "Member", "Fasil KP", "Media", "Family Meet Area"], ["Nizam", "Media Crew", "Media", "", "Member", "Fasil KP", "Media", "Family Meet Area"], ["Rajinas", "Media Crew", "Media", "", "Member", "Fasil KP", "Media", "Family Meet Area"], ["Navya", "Program Live Host", "Media", "", "Member", "Fasil KP", "HR", "Family Meet Area"], ["Sharbi", "Program Live Host", "Media", "", "Member", "Fasil KP", "HR", "Family Meet Area"], ["Abdulla VC", "PR & Testimonials Lead", "Media", "", "Section In-charge", "Event Head", "Media", "Family Meet Area"], ["Zesbeen VK", "Testimonials Lead", "Participant Lounge", "", "Team Lead", "Abdulla VC", "Experience", "Family Meet Area"], ["Nithya Babu", "Testimonials Coordinator", "Participant Lounge", "", "Member", "Zesbeen VK", "Experience", "Family Meet Area"], ["Shaheeda", "Testimonials Coordinator", "Participant Lounge", "", "Member", "Zesbeen VK", "Experience", "Family Meet Area"], ["Shana Shrin", "Testimonials Coordinator", "Participant Lounge", "", "Member", "Zesbeen VK", "Experience", "Family Meet Area"], ["Ashra", "Awards Coordinator", "Participant Lounge", "", "Team Lead", "Abdulla VC", "Product", "Family Meet Area"], ["Hannath Beevi", "Lounge Lead", "Participant Lounge", "", "Section In-charge", "Event Head", "Experience", "Family Meet Area"], ["Neethu Babu", "Lounge Lead", "Participant Lounge", "", "Section In-charge", "Event Head", "Experience", "Family Meet Area"], ["Soya KC", "Photo Lounge Lead", "Participant Lounge", "", "Team Lead", "Neethu Babu", "Experience", "Family Meet Area"], ["Mehjubin", "Photo Lounge Coordinator", "Participant Lounge", "", "Member", "Soya KC", "Experience", "Family Meet Area"], ["Hannath Beevi", "Mentor Lounge Lead", "Participant Lounge", "", "Team Lead", "Neethu Babu & Hannath Beevi", "Experience", "Family Meet Area"], ["Ansha Ashraf", "Mentor Lounge Crisis", "Participant Lounge", "", "Team Lead", "Hannath Beevi", "Experience", "Family Meet Area"], ["Afeeda Aboobacker", "Mentor Lounge Coordinator", "Participant Lounge", "", "Member", "Hannath Beevi", "Experience", "Family Meet Area"], ["Jahana Sherin", "Mentor Lounge Coordinator", "Participant Lounge", "", "Member", "Hannath Beevi", "Experience", "Family Meet Area"], ["Najiya MP", "Mentor Lounge Coordinator", "Participant Lounge", "", "Member", "Hannath Beevi", "Experience", "Family Meet Area"], ["Sahala Abdul Rahman", "Mentor Lounge Coordinator", "Participant Lounge", "", "Member", "Hannath Beevi", "Experience", "Family Meet Area"], ["Faiza Firos", "Entrance Refreshments Lead", "Participant Lounge", "", "Team Lead", "Neethu Babu & Hannath Beevi", "Experience", "Family Meet Area"], ["Fidha PK", "Prayer Hall Coordinator", "Prayer Hall", "", "Member", "", "Marketing", "Family Meet Area"], ["Nabeel Nazer", "Prayer Hall Coordinator", "Prayer Hall", "Also Tech Team", "Member", "", "Tech", "Family Meet Area"], ["Krishna Priya", "Sales Executive", "Sales", "", "Member", "", "Sales", "Family Meet Area"], ["Rashida", "Sales Executive", "Sales", "", "Member", "", "Sales", "Family Meet Area"], ["Shehana Parvin", "Sales Executive", "Sales", "", "Member", "", "Sales", "Family Meet Area"], ["Ziyan", "Carnival Area Head", "Carnival Area – Overall", "", "Section In-charge", "Event Head", "CEO Office", "Carnival Area"], ["Sheheem Ashraf", "Lifelab In-Charge", "Lifelab", "", "Section In-charge", "Ziyan", "Experience", "Carnival Area"], ["Afeeda Farha", "Lifelab Executive", "Lifelab", "", "Member", "Sheheem Ashraf", "New Initiatives", "Carnival Area"], ["Fathima Thamanna", "Lifelab Executive", "Lifelab", "", "Member", "Sheheem Ashraf", "Experience", "Carnival Area"], ["Nandhana Santhosh", "Lifelab Executive", "Lifelab", "", "Member", "Sheheem Ashraf", "Experience", "Carnival Area"], ["Pavithra Vinson", "Lifelab Executive", "Lifelab", "", "Member", "Sheheem Ashraf", "Experience", "Carnival Area"], ["Richu Naseer", "Lifelab Executive", "Lifelab", "", "Member", "Sheheem Ashraf", "Experience", "Carnival Area"], ["Shahabanath KV", "Lifelab Executive", "Lifelab", "", "Member", "Sheheem Ashraf", "Experience", "Carnival Area"], ["Afnan", "Career Stall In-Charge", "Career Stall", "", "Section In-charge", "Ziyan", "New Initiatives", "Carnival Area"], ["Abhaya", "Career Stall Executive", "Career Stall", "", "Member", "Afnan", "Experience", "Carnival Area"], ["Fareetha Farsana", "Career Stall Executive", "Career Stall", "", "Member", "Afnan", "Experience", "Carnival Area"], ["Safreena", "Career Stall Executive", "Career Stall", "", "Member", "Afnan", "Experience", "Carnival Area"], ["Shariyya CP", "Career Stall Executive", "Career Stall", "", "Member", "Afnan", "Experience", "Carnival Area"], ["Varsha", "Career Stall Executive", "Career Stall", "", "Member", "Afnan", "Experience", "Carnival Area"], ["Rose Mary Mathew", "Art Corner In-Charge", "Art Corner", "", "Section In-charge", "Ziyan", "Product", "Carnival Area"], ["Huda", "Art Corner Coordinator", "Art Corner", "", "Team Lead", "Rose Mary Mathew", "Experience", "Carnival Area"], ["Farsana O", "Art Corner Executive", "Art Corner", "", "Member", "Huda", "Experience", "Carnival Area"], ["Hasna Riyas", "Art Corner Executive", "Art Corner", "", "Member", "Huda", "Experience", "Carnival Area"], ["Nejila Bhanu", "Art Corner Executive", "Art Corner", "", "Member", "Huda", "Experience", "Carnival Area"], ["Wafa Sidhique", "Art Corner Executive", "Art Corner", "", "Member", "Huda", "Experience", "Carnival Area"], ["Almaas AA", "Games Head", "Carnival Area – Overall", "", "Section In-charge", "Ziyan", "COO Office", "Carnival Area"], ["Manhal", "XandY Games In-Charge", "XandY Games", "", "Section In-charge", "Almaas AA", "Product", "Carnival Area"], ["Abhirami KV", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Product", "Carnival Area"], ["Aswani KP", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Product", "Carnival Area"], ["Nada Jabeen", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Product", "Carnival Area"], ["Navya", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "HR", "Carnival Area"], ["Nikhila Krishna", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Product", "Carnival Area"], ["Ruvitha", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Experience", "Carnival Area"], ["Sana Rasma", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Product", "Carnival Area"], ["Shabeeba", "Games Coordinator", "XandY Games", "", "Member", "Manhal", "Experience", "Carnival Area"], ["Yusuf Islam", "Expo Zone & RC Arena In-Charge", "Expo Zone", "Covers RC Arena", "Team Lead", "Almaas AA", "Marketing", "Carnival Area"], ["Asif", "Expo Zone & RC Arena Coordinator", "Expo Zone", "Covers RC Arena", "Member", "Yusuf Islam", "COO Office", "Carnival Area"], ["Adhil Hadi", "Decathlon Game Head", "Decathlon Games", "", "Team Lead", "Ziyan", "COO Office", "Carnival Area"], ["Amala Thomas", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "Experience", "Carnival Area"], ["Ambika K", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "Experience", "Carnival Area"], ["Anu Jose", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "Experience", "Carnival Area"], ["Legha", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "Experience", "Carnival Area"], ["Nihala Jasmin", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "HR", "Carnival Area"], ["Niranjana MP", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "HR", "Carnival Area"], ["Salva", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "Experience", "Carnival Area"], ["Sree Dhanya MK", "Games Assistant", "Decathlon Games", "", "Member", "Decathlon Team", "Experience", "Carnival Area"], ["Abdul Azeem MM", "Xplora Judge & Carnival Zone Analysis", "Expo Zone", "", "Member", "Ziyan", "Product", "Carnival Area"], ["Abdul Shukoor V", "Xplora Judge & Carnival Zone Analysis", "Expo Zone", "", "Member", "Ziyan", "Product", "Carnival Area"], ["Lubna M", "Xplora Judge & Carnival Zone Analysis", "Expo Zone", "", "Member", "Ziyan", "Product", "Carnival Area"], ["Umarul Farooque", "Xplora Judge & Carnival Zone Analysis", "Expo Zone", "", "Member", "Ziyan", "Product", "Carnival Area"], ["Yaseen", "Food Lead", "Food & Refreshments", "", "Section In-charge", "Event Head", "Sales", "Food & Refreshment"], ["Sabiq", "Refreshments Lead (Participants & Guests)", "Food & Refreshments", "", "Member", "Yaseen", "Finance", "Food & Refreshment"], ["Navas", "VIP Management & Food", "Food & Refreshments", "", "Member", "Yaseen", "Product", "Food & Refreshment"], ["Adhil Hadi", "Food Counter Crowd Control", "Food & Refreshments", "", "Member", "Yaseen", "COO Office", "Food & Refreshment"], ["Adhil Hadi", "Sponsor Relations Lead", "Sponsors", "", "Section In-charge", "Ziyan", "COO Office", "Sponsors & Externals"], ["Fawas OP", "Crisis Team Head (Overall)", "Crisis Team", "", "Section In-charge", "Event Head", "Management", "Others"], ["Niyas", "Crisis Team Head (Overall)", "Crisis Team", "", "Section In-charge", "Event Head", "Product", "Others"], ["Irshad", "Crisis Response – Carnival Area", "Crisis Team", "", "Member", "Niyas", "Product", "Others"], ["Roshan Ahamed VP", "Medical & Emergency Response", "Crisis Team", "", "Member", "Niyas", "Product", "Others"], ["Ajmal KA", "Tech Control Room In-Charge", "Tech Control Room", "", "Section In-charge", "Ziyan", "Tech", "Others"], ["Nabeel Nazer", "Tech Support", "Tech Control Room", "", "Member", "Ajmal KA", "Tech", "Others"], ["Sooraj", "Tech Crisis Response", "Tech Control Room", "", "Member", "Ajmal KA", "Tech", "Others"], ["Sabiq", "Finance Head", "Oppam – All teams", "", "Section In-charge", "", "Finance", "Others"], ["Aswathi PK", "Finance Assistance", "Oppam – All teams", "", "Member", "Sabiq", "Finance", "Others"]];
 const MSG={"Event Head": "You hold the whole of Oppam together. Every area head looks to you for the final call, and every family feels the day you set in motion.", "Registration In-Charge": "You run the front door of Oppam. Smooth, quick registration is the first thing every family remembers, and it starts with your plan.", "Registration Desk Supervisor": "You keep the registration desks moving: queues short, details right, and every executive supported when it gets busy.", "Registration Desk Executive": "You are the first face families meet. Check them in warmly and accurately, hand over what they need, and point them the right way.", "Entrance Help Desk Lead": "You own the entrance help desk. Make sure every question at the gate gets a quick, friendly answer and nobody is left unsure where to go.", "Help Desk Executive": "You answer questions, guide families and solve small problems on the spot. If you don't know, find out fast and come back with the answer.", "Venue Help Desk Lead": "You run help inside the venue: the help desk and both guide teams. Keep families informed, guides placed, and problems solved before they grow.", "Guide Team Lead – Group 1": "You lead Guide Group 1. Place your guides where families need direction most and move them as crowds shift through the day.", "Guide Team Lead – Group 2": "You lead Guide Group 2. Place your guides where families need direction most and move them as crowds shift through the day.", "Venue Guide": "You are a walking map of the venue. Greet families, walk them to the right place and keep the way clear and friendly.", "Stage Flow Manager": "You keep the programme on time. Every performer, guest and cue reaches the stage at the right moment because you planned the flow.", "Guest Host Lead": "You lead guest hosting. Every chief guest and VIP should feel expected, looked after and on time for their moment on stage.", "Guest Host": "You look after our guests from arrival to farewell: welcome them, seat them, brief them and walk them to the stage when it's time.", "Guest Hospitality Executive": "You take care of our guests' comfort: refreshments, seating and anything they need, quietly and before they have to ask.", "Stage Production Coordinator": "You make the stage work: sound, lights, screens and props ready for every item, and changeovers that the audience barely notices.", "Stage Head": "You lead everything on and around the stage: seating, audience, gifts and awards. When the hall is full and happy, that is your team's work.", "Crowd Flow Coordinator": "You keep people moving safely between the entrance, help desks and hall. Spot crowding early and open the way before it builds.", "Seating Lead": "You lead seating for the whole hall. Your block leads and hosts make sure every family finds a seat quickly and comfortably.", "Seating Block Lead": "You own one seating block. Guide your hosts, fill seats in order and keep aisles clear so the hall stays calm and full.", "Seating Host": "You welcome families into the hall and show them to their seats. A smile and a clear direction make the whole programme start well.", "Gifts & Awards Lead": "You lead gifts and awards. Every token, prize and certificate should be ready, correct and handed over at the right moment.", "Guest “Token of Love” Coordinator": "You prepare the tokens of love for our guests and make sure each one is ready to present at exactly the right time.", "Student Awards Coordinator": "You manage the student awards: names checked, awards in order and every student ready to walk up when called.", "Gift Coordinator": "You keep gifts organised and on hand, so every handover on the day is quick, correct and a happy moment.", "Audience Engagement Host": "You keep the hall lively between items: announcements, interactions and energy that keeps families with us all day.", "Media Lead": "You lead how Oppam is captured and shared. Photos, videos, live updates and social posts all come together under your plan.", "Influencer Relations Lead": "You look after our influencer guests: invite, brief and support them so they share Oppam well with their audience.", "Social Media Manager": "You tell the Oppam story online as it happens. Post the right moments quickly and keep every channel in our voice.", "Media Crew": "You capture the day: photos and video of every key moment, families, stage and stalls, so nothing worth remembering is missed.", "Program Live Host": "You bring the programme live to people who aren't in the hall. Keep the stream running, the commentary clear and the energy up.", "PR & Testimonials Lead": "You lead PR and testimonials: the stories families tell about XandY, recorded well and ready to share after the day.", "Testimonials Lead": "You run the testimonials corner. Invite families, make them comfortable on camera and make sure every recording is usable.", "Testimonials Coordinator": "You find families with stories to share, bring them to the testimonials corner and help them feel at ease on camera.", "Awards Coordinator": "You make sure every award moment runs smoothly: the right names, the right order and every winner ready on cue.", "Lounge Lead": "You lead the participant lounges. Every family who walks in should find a calm, welcoming space and people ready to help.", "Photo Lounge Lead": "You run the photo lounge. Keep the queue moving, the setup looking great and every family leaving with a picture they love.", "Photo Lounge Coordinator": "You help families into the photo lounge, set them up for the shot and keep the line moving cheerfully.", "Mentor Lounge Lead": "You lead the mentor lounge, where families meet their child's mentors. Keep sessions on time and every family connected.", "Mentor Lounge Coordinator": "You connect families with their mentors: check names, guide them to the right table and keep the lounge flowing.", "Mentor Lounge Crisis": "You are the fix-it person in the mentor lounge. Any delay, missing mentor or unhappy family comes to you first.", "Entrance Refreshments Lead": "You make sure every family is greeted with a refreshing welcome as they arrive at the entrance.", "Prayer Hall Coordinator": "You keep the prayer hall clean, calm and ready, and guide families there when it's time to pray.", "Sales Executive": "You talk with families about XandY programmes, answer their questions honestly and help interested parents take the next step.", "Carnival Area Head": "You lead the whole carnival area: stalls, games, Lifelab, art and judging. When children are busy and happy, that is your area working.", "Lifelab In-Charge": "You run Lifelab. Keep every activity ready, your executives in place and children coming away having learnt something real.", "Lifelab Executive": "You run Lifelab activities with children: explain, help them try it themselves and keep the station ready for the next group.", "Career Stall In-Charge": "You lead the career stall. Make sure families get useful, clear guidance about their child's future paths.", "Career Stall Executive": "You talk with families about careers and courses, answer their questions and share material they can take home.", "Art Corner In-Charge": "You run the Art Corner, where families slow down and make something together. Keep it stocked, tidy and welcoming.", "Art Corner Coordinator": "You keep the Art Corner stocked, tidy and buzzing, and guide your executives so every child gets started quickly.", "Art Corner Executive": "You help every child at the Art Corner get started, stay creative and leave with something they made themselves.", "Games Head": "You lead all the games: XandY Games, Decathlon and the Expo & RC Arena. Keep every station running, safe and fun.", "XandY Games In-Charge": "You run XandY Games. Every station set up, coordinators briefed and children queuing happily for their turn.", "Games Coordinator": "You run a game station: explain the rules, keep the queue moving fairly and cheer every child on.", "Expo Zone & RC Arena In-Charge": "You run the Expo Zone and RC Arena. Keep exhibits working, the arena safe and visitors flowing through both.", "Expo Zone & RC Arena Coordinator": "You help run the Expo Zone and RC Arena: guide visitors, manage the RC queue and keep everything safe.", "Decathlon Game Head": "You lead the Decathlon games. Brief your assistants, keep every event fair and safe, and make sure scores are recorded.", "Games Assistant": "You run Decathlon events with children: set up, explain, keep it safe and note the results for each child.", "Xplora Judge & Carnival Zone Analysis": "You judge Xplora entries fairly and watch how each carnival zone is doing, so we know what worked and what to improve.", "Food Lead": "You lead food for the day. Every guest, participant and volunteer should be fed on time, with no long queues and no waste.", "Refreshments Lead (Participants & Guests)": "You make sure participants and guests get their refreshments on time, wherever they are in the venue.", "VIP Management & Food": "You look after food for our VIP guests and make sure they are served well and on time.", "Food Counter Crowd Control": "You keep the food counters orderly: clear queues, quick service and no crowding when everyone gets hungry at once.", "Sponsor Relations Lead": "You look after our sponsors: their stalls, their branding and their guests, so they leave glad they backed Oppam.", "Crisis Team Head (Overall)": "You lead the crisis team. If anything goes wrong anywhere in the venue, your team responds first and calmly.", "Crisis Response – Carnival Area": "You are the first responder for the carnival area. Stay alert, reach problems fast and call for help early.", "Medical & Emergency Response": "You handle medical help and emergencies. Know where the first-aid kit and the nearest hospital are, and stay reachable all day.", "Tech Control Room In-Charge": "You run the tech control room: screens, sound, internet and systems. If any tech fails, your team fixes it fast.", "Tech Support": "You fix tech problems around the venue: laptops, screens, connections. Reach them quickly and keep things running.", "Tech Crisis Response": "You step in when tech fails at a critical moment. Stay near the control room and ready to move.", "Finance Head": "You keep Oppam's money matters clear: budgets approved, payments made and every bill accounted for.", "Finance Assistance": "You help keep every payment, bill and receipt for Oppam in order, and track spending through the day."};
 const AREAS=[
- {n:'Event Leadership',short:'Leaders',c:'#fac511',t:'#6b5000',s:'#fff3c4'},
+ {n:'Event Leadership',short:'Leaders',c:'#262c5c',t:'#262c5c',s:'#fff3c4'},
  {n:'Arrival Section',short:'Arrival',c:'#3a57a8',t:'#2c4590',s:'#e6ecfa'},
- {n:'Family Meet Area',short:'Family Meet',c:'#e0394b',t:'#b42536',s:'#fde6e9'},
- {n:'Carnival Area',short:'Carnival',c:'#7a5bd1',t:'#5a3fb0',s:'#eee9fb'},
- {n:'Food & Refreshment',short:'Food',c:'#d9a200',t:'#7a5c00',s:'#fff3cf'},
- {n:'Sponsors & Externals',short:'Sponsors',c:'#1f9d6b',t:'#13744e',s:'#e1f4ea'},
- {n:'Others',short:'Crisis, Tech & Finance',c:'#424a73',t:'#3a4170',s:'#eaecf5'}];
+ {n:'Family Meet Area',short:'Family Meet',c:'#ef4a5a',t:'#c22e3e',s:'#fdeaec'},
+ {n:'Carnival Area',short:'Carnival',c:'#7a5bd1',t:'#5a3fb0',s:'#efeafb'},
+ {n:'Food & Refreshment',short:'Food',c:'#d99a00',t:'#7a5c00',s:'#fff6d6'},
+ {n:'Sponsors & Externals',short:'Sponsors',c:'#1f9d6b',t:'#13744e',s:'#e3f5ec'},
+ {n:'Others',short:'Crisis, Tech & Finance',c:'#424a73',t:'#424a73',s:'#eceef5'}];
 const AREA=Object.fromEntries(AREAS.map(a=>[a.n,a]));
 const LV={'Event Head':['Event head',0],'Section In-charge':['In-charge',1],'Team Lead':['Team lead',2],'Member':['',3]};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const D=ROWS.map((r,i)=>({i,name:r[0],role:r[1],team:r[2],also:r[3]||'',pos:r[4]||'Member',up:r[5]||'',area:r[1]==='Event Head'?'Event Leadership':r[7]}));
+const D=ROWS.map((r,i)=>({i,name:r[0],role:r[1],team:r[2],also:r[3]||'',pos:r[4]||'Member',up:r[5]||'',area:r[1]==='Event Head'?'Event Leadership':(r[7]||'Others')}));
 const P={};D.forEach(d=>{(P[d.name]=P[d.name]||{name:d.name,duties:[]}).duties.push(d)});
 const names=Object.keys(P);
 function person(tok){tok=tok.trim();if(!tok)return null;if(/^event head$/i.test(tok))return D.find(d=>d.pos==='Event Head')?.name||null;if(P[tok])return tok;const n=norm(tok);return names.find(x=>norm(x)===n)||names.find(x=>norm(x).split(' ')[0]===n)||null}
-function ups(d){if(d.up==='Decathlon Team'){const h=D.find(x=>x.role==='Decathlon Game Head');return h?[{k:h.name,via:'Decathlon Team'}]:[]}return d.up.split('&').map(person).filter(k=>k&&k!==d.name).map(k=>({k}))}
-D.forEach(d=>{d.ups=ups(d);d.area=d.area||'Others'});
-function under(d){return D.filter(x=>x!==d&&x.name!==d.name&&(x.up.split('&').map(person).includes(d.name)||(x.up==='Decathlon Team'&&d.role==='Decathlon Game Head')))}
+const deca=D.find(x=>x.role==='Decathlon Game Head');
+D.forEach(d=>{d.ups=d.up==='Decathlon Team'?(deca?[deca.name]:[]):d.up.split('&').map(person).filter(k=>k&&k!==d.name)});
+const under=d=>D.filter(x=>x.name!==d.name&&(x.up==='Decathlon Team'?d.role==='Decathlon Game Head':x.ups.includes(d.name)));
+const areaOf=d=>AREA[d.area]||AREAS[6];
 const initials=n=>{const w=n.split(/\s+/);return (w[0][0]+(w[1]?w[1][0]:'')).toUpperCase()};
-const av=(d,cls='')=>{const a=AREA[d.area]||AREAS[6];return `<span class="av ${cls}" style="--s:${a.s};--t:${a.t}">${esc(initials(d.name))}</span>`};
+const av=d=>{const a=areaOf(d);return `<span class="av" style="--s:${a.s};--t:${a.t}">${esc(initials(d.name))}</span>`};
 const msgFor=d=>MSG[d.role]||'Thank you for being part of the Oppam team. Your part helps every family have a great day.';
 let me=null,area='all',q='';
 try{me=localStorage.getItem('oppam-me')}catch(_){}
 if(me&&!P[me])me=null;
-$('sum').textContent=`${names.length} people · ${new Set(D.map(d=>d.team)).size} teams · tap a name for their role`;
-function pill(k,via){const d=P[k].duties[0];return `<button class="pill" data-p="${esc(k)}">${av(d)}<span>${esc(k)}${via?` <small style="color:var(--mute);font-weight:500">via ${esc(via)}</small>`:''}</span></button>`}
-function card(k,self){
-  const p=P[k],d0=p.duties[0],a=AREA[d0.area]||AREAS[6],lv=p.duties.map(d=>LV[d.pos]||['',3]).sort((x,y)=>x[1]-y[1])[0];
-  let h=`<div class="badge" style="--c:${a.c};--s:${a.s};--t:${a.t}"><div class="strap"></div><div class="slot"></div><div class="in"><div class="who">${av(d0,'big')}<div><h2>${esc(p.name)}</h2>${self?'<span class="lvl you">You</span> ':''}${lv[0]?`<span class="lvl">${lv[0]}</span>`:''}</div></div>`;
-  p.duties.forEach(d=>{const da=AREA[d.area]||AREAS[6];const up=d.ups,team=under(d);
-    h+=`<div class="duty" style="--c:${da.c}"><h3>${esc(d.role)}</h3><div class="tm"><span class="dot"></span>${esc(d.team)} · ${esc(da.n)}</div><p class="msg">${esc(msgFor(d))}</p>`;
-    if(d.also)h+=`<p class="tm" style="margin-top:8px">Also covers: ${esc(d.also)}</p>`;
-    if(up.length)h+=`<div class="k">Reports to</div><div class="pills">${up.map(u=>pill(u.k,u.via)).join('')}</div>`;
-    if(team.length){const keys=[...new Set(team.map(x=>x.name))];h+=`<div class="k">${self?'Your':'Their'} team · ${keys.length}</div><div class="pills">${keys.map(x=>pill(x)).join('')}</div>`}
-    h+='</div>'});
-  h+=`<div class="acts">${self?'<button class="btn" data-forget>Not you? Change</button>':`<button class="btn y" data-me="${esc(k)}">This is me</button>`}</div></div></div>`;
-  return h;
+const pill=k=>`<button class="pill" data-p="${esc(k)}">${av(P[k].duties[0])}${esc(k)}</button>`;
+const strap='<div class="strap" aria-hidden="true"><span>'+Array(5).fill('OPPAM').join(' · ')+'</span></div><div class="clip" aria-hidden="true"></div>';
+const foot='<div class="brand"><span>Presented by</span><img src="xandy-logo.png" alt="XandY Learning"></div><div class="stripe" aria-hidden="true"><i style="background:#424a73"></i><i style="background:#fac511"></i><i style="background:#ef4a5a"></i></div>';
+function badge(k,self,swing){
+  if(!k)return `<div class="lanyard demo${swing?' swing':''}" style="--c:#3a57a8;--s:#e6ecfa;--t:#2c4590">${strap}<article class="badge"><div class="bh"><span class="slot"></span><div class="hr"><img src="oppam-logo-white.png" alt="Oppam"><span class="dv">Your area</span></div></div><div class="ph">?</div><div class="bb"><div class="nm">Your name</div><div class="rl">Your role at Oppam</div><p class="cap">You were picked for a reason. Search your name to see the role saved for you.</p></div><div class="stub"><span class="k">Reporting head and team inside</span></div>${foot}</article></div>`;
+  const p=P[k],ds=p.duties,d=ds[0],a=areaOf(d),lv=ds.map(x=>LV[x.pos]||['',3]).sort((x,y)=>x[1]-y[1])[0];
+  const ups=[...new Set(ds.flatMap(x=>x.ups))].filter(x=>x!==k),team=[...new Set(ds.flatMap(x=>under(x).map(y=>y.name)))];
+  return `<div class="lanyard${swing?' swing':''}" style="--c:${a.c};--s:${a.s};--t:${a.t}">${strap}<article class="badge" aria-label="Badge for ${esc(p.name)}">
+  <div class="bh"><span class="slot"></span><div class="hr"><img src="oppam-logo-white.png" alt="Oppam"><span class="dv">${esc(a.n)}</span></div></div>
+  <div class="ph">${esc(initials(p.name))}</div>
+  <div class="bb"><div class="nm">${esc(p.name)}</div><div class="rl">${esc(d.role)}</div><div class="tm">${esc(d.team)}${d.also?' · also '+esc(d.also):''}</div><p class="cap">${esc(msgFor(d))}</p>
+  ${ds.slice(1).map(x=>`<div class="more" style="--s:${areaOf(x).s};--t:${areaOf(x).t}"><span class="rl">${esc(x.role)}</span><span class="tm">${esc(x.team)}</span><p>${esc(msgFor(x))}</p></div>`).join('')}</div>
+  <div class="stub">${lv[0]||self?`<div class="marks">${lv[0]?`<span class="mk">${lv[0]}</span>`:''}${self?'<span class="mk you">You</span>':''}</div>`:''}${ups.length?`<span class="k">Reports to</span><div class="pills">${ups.map(pill).join('')}</div>`:''}${team.length?`<span class="k">${self?'Your':'Their'} team · ${team.length}</span><div class="pills">${team.map(pill).join('')}</div>`:''}</div>
+  <div class="acts">${self?'<button class="btn" data-forget>Not you? Change</button>':`<button class="btn y" data-me="${esc(k)}">This is me</button>`}</div>${foot}</article></div>`;
 }
-function renderMine(){
-  $('mine').innerHTML=me?card(me,true):`<div class="empty"><h2>Find your badge</h2><p>Search your name or tap it in the list, then choose <b>This is me</b>. Your role will open here every time you visit on this phone.</p></div>`;
-}
+function renderMine(swing){$('mine').classList.toggle('blank',!me);$('mine').innerHTML=badge(me,true,swing)}
 function renderChips(){
   const cnt=a=>new Set(D.filter(d=>d.area===a).map(d=>d.name)).size;
-  $('chips').innerHTML=`<button class="chip" aria-pressed="${area==='all'}" data-a="all">All <small>${names.length}</small></button>`+AREAS.map(a=>`<button class="chip" style="--c:${a.c}" aria-pressed="${area===a.n}" data-a="${esc(a.n)}"><i></i>${esc(a.short)} <small>${cnt(a.n)}</small></button>`).join('');
+  $('chips').innerHTML=`<button class="chip" aria-pressed="${area==='all'}" data-a="all">Everyone ${names.length}</button>`+AREAS.map(a=>`<button class="chip" style="--c:${a.c}" aria-pressed="${area===a.n}" data-a="${esc(a.n)}"><i></i>${esc(a.short)} ${cnt(a.n)}</button>`).join('');
 }
-function row(d){const lv=LV[d.pos]||['',3];const up=d.ups.map(u=>u.k).join(' & ');const a=AREA[d.area]||AREAS[6];
-  return `<button class="row${d.name===me?' me':''}" data-p="${esc(d.name)}" style="--s:${a.s};--t:${a.t}">${av(d)}<span><b>${esc(d.name)}</b><small>${esc(d.role)}${up?' · reports to '+esc(up):''}</small></span>${lv[0]?`<span class="tag">${lv[0]}</span>`:''}</button>`}
+function row(d){const lv=LV[d.pos]||['',3];const up=d.ups.join(' & ');
+  return `<button class="row${d.name===me?' me':''}" data-p="${esc(d.name)}">${av(d)}<span><b>${esc(d.name)}</b><small>${esc(d.role)}${up?' · reports to '+esc(up):''}</small></span>${d.name===me?'<span class="mk you">You</span>':lv[0]?`<span class="mk">${lv[0]}</span>`:''}</button>`}
 function renderList(){
   const words=norm(q).split(' ').filter(Boolean);
   const hit=d=>words.every(w=>norm(d.name+' '+d.role+' '+d.team+' '+d.area).includes(w));
   const list=D.filter(d=>(area==='all'||d.area===area)&&(!words.length||hit(d)));
   if(!list.length){$('list').innerHTML=`<p class="none">No one matches “${esc(q)}”. Try a first name or a team like “Seating”.</p>`;return}
-  let h='';
-  AREAS.forEach(a=>{const ds=list.filter(d=>d.area===a.n);if(!ds.length)return;
+  $('list').innerHTML=AREAS.map(a=>{const ds=list.filter(d=>d.area===a.n);if(!ds.length)return '';
     const teams=[];ds.forEach(d=>{let t=teams.find(x=>x.n===d.team);if(!t)teams.push(t={n:d.team,ds:[]});t.ds.push(d)});
-    h+=`<section class="area" style="--c:${a.c}"><div class="ah"><h2>${esc(a.n)}</h2><span>${(n=>n+(n===1?' person':' people'))(new Set(ds.map(d=>d.name)).size)}</span></div>`+
-      teams.map(t=>`<div class="team">${teams.length>1||a.n!=='Event Leadership'?`<h3><span class="dot" style="--c:${a.c}"></span>${esc(t.n)}</h3>`:''}${t.ds.map(row).join('')}</div>`).join('')+'</section>'});
-  $('list').innerHTML=h;
+    const n=new Set(ds.map(d=>d.name)).size;
+    return `<section class="area" style="--c:${a.c};--t:${a.t}"><div class="ah"><h2>${esc(a.n)}</h2><span>${n} ${n===1?'person':'people'}</span></div>`+teams.map(t=>`${a.n==='Event Leadership'?'':`<h3 class="team">${esc(t.n)}</h3>`}${t.ds.map(row).join('')}`).join('')+'</section>'}).join('');
 }
-function open(k){$('sb').innerHTML=card(k,k===me);$('sheet').classList.add('on');$('scrim').classList.add('on');$('sheet').scrollTop=0}
+function open(k){$('sb').innerHTML=badge(k,k===me,true);$('sheet').classList.add('on');$('scrim').classList.add('on');$('sheet').scrollTop=0}
 function close(){$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
 document.addEventListener('click',e=>{
   const p=e.target.closest('[data-p]');if(p){open(p.dataset.p);return}
-  const a=e.target.closest('[data-a]');if(a){area=a.dataset.a;renderChips();renderList();a.scrollIntoView?.({inline:'nearest',block:'nearest'});return}
-  const m=e.target.closest('[data-me]');if(m){me=m.dataset.me;try{localStorage.setItem('oppam-me',me)}catch(_){}close();renderMine();renderList();scrollTo({top:0,behavior:'smooth'});return}
-  if(e.target.closest('[data-forget]')){me=null;try{localStorage.removeItem('oppam-me')}catch(_){}close();renderMine();renderList();return}
-  if(e.target.id==='scrim'||e.target.id==='x')close();
+  const a=e.target.closest('[data-a]');if(a){area=a.dataset.a;renderChips();renderList();return}
+  const m=e.target.closest('[data-me]');if(m){me=m.dataset.me;try{localStorage.setItem('oppam-me',me)}catch(_){}close();renderMine(true);renderList();scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('[data-forget]')){me=null;try{localStorage.removeItem('oppam-me')}catch(_){}close();renderMine(false);renderList();return}
+  if(e.target.id==='scrim'||e.target.closest('#x'))close();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('q').addEventListener('input',e=>{q=e.target.value;$('clr').hidden=!q;document.body.classList.toggle('searching',!!q.trim());renderList()});
-$('clr').addEventListener('click',()=>{q='';document.body.classList.remove('searching');$('q').value='';$('clr').hidden=true;renderList();$('q').focus()});
-renderMine();renderChips();renderList();
+$('clr').addEventListener('click',()=>{q='';$('q').value='';$('clr').hidden=true;document.body.classList.remove('searching');renderList();$('q').focus()});
+renderMine(true);renderChips();renderList();
 }
 </script>
 </body>
