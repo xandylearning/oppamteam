@@ -248,6 +248,8 @@ body.viewing header.top{display:none}
 .tg{padding:8px 10px;border-radius:12px;background:var(--tint)}
 .tg>small{display:block;font-size:13px;font-weight:700;color:var(--t);margin-bottom:6px}
 @media(max-width:699px){.tlv.d1{margin-left:26px}.tlv.d2{margin-left:52px}.ti::after{top:31px}.ti:last-child::before{height:40px}.ti.tg::after{top:22px}.ti.tg:last-child::before{height:31px}.lines h2{font-size:27px}.tnode{min-height:62px}.tnode b{font-size:17px}.tnode small{font-size:15px}.thead{font-size:16px}.tcount{font-size:15px}.tg>small{font-size:14px}.tnone{font-size:16px}}
+.pill.static,.tnode.static{cursor:default}
+.pill.static:hover,.tnode.static:hover{background:var(--paper)}
 </style>
 </head>
 <body>
@@ -296,6 +298,7 @@ let me=null,area='all',q='';
 try{me=localStorage.getItem('oppam-me')}catch(_){}
 if(me&&!P[me])me=null;
 const pill=k=>`<button class="pill" data-p="${esc(k)}">${av(P[k].duties[0])}${esc(k)}</button>`;
+const spill=k=>`<span class="pill static">${av(P[k].duties[0])}${esc(k)}</span>`;
 const strap='<div class="strap" aria-hidden="true"><span>'+Array(5).fill('OPPAM').join(' · ')+'</span></div><div class="clip" aria-hidden="true"></div>';
 const foot='<div class="brand"><span>Presented by</span><img src="xandy-logo.png" alt="XandY Learning"></div><div class="stripe" aria-hidden="true"><i style="background:#424a73"></i><i style="background:#fac511"></i><i style="background:#ef4a5a"></i></div>';
 function badge(k,self,swing){
@@ -473,14 +476,14 @@ const firstName=n=>n.split(/\s+/)[0];
 function personSpots(k){const out=[],seen=new Set(),roles=[];P[k].duties.forEach(d=>{const s=spotsOf(d);if(!s.length)roles.push(d.role);s.forEach(id=>{if(!seen.has(id)){seen.add(id);out.push({id,c:spotCol(id),role:d.role})}})});return {list:out,roam:roles}}
 function headDuty(h,d){const hs=P[h].duties;return hs.find(x=>under(x).includes(d))||hs[0]}
 function treeFor(k){const self=k===me,ds=P[k].duties;
-  const node=(name,role,cls)=>`<button class="tnode ${cls}" data-p="${esc(name)}">${av(P[name].duties[0])}<span><b>${esc(name)}</b><small>${esc(role)}</small></span></button>`;
+  const node=(name,role,cls)=>self?`<div class="tnode ${cls} static">${av(P[name].duties[0])}<span><b>${esc(name)}</b><small>${esc(role)}</small></span></div>`:`<button class="tnode ${cls}" data-p="${esc(name)}">${av(P[name].duties[0])}<span><b>${esc(name)}</b><small>${esc(role)}</small></span></button>`;
   return ds.map((d,i)=>{const a=areaOf(d),ups=d.ups.filter(h=>h!==k),kids=under(d);
     const groups=[];kids.forEach(x=>{let g=groups.find(y=>y.r===x.role);if(!g)groups.push(g={r:x.role,ks:[]});if(!g.ks.includes(x.name))g.ks.push(x.name)});
     const n=new Set(kids.map(x=>x.name)).size;
     return `<div class="tree" style="--c:${a.c};--s:${a.s};--t:${a.t}">${ds.length>1?`<div class="thead"><span>Role ${i+1} of ${ds.length}</span>${esc(d.team)}</div>`:''}
       <div class="tlv d0">${ups.length?ups.map(h=>node(h,headDuty(h,d).role,'head')).join(''):`<div class="tnone">${d.pos==='Event Head'?'Leads the whole event':'No reporting head set yet'}</div>`}</div>
       <div class="tlv d1"><div class="ti"><div class="tnode me">${av(d)}<span><b>${esc(k)}${self?' <i class="mk you">You</i>':''}</b><small>${esc(d.role)}${n?` · ${self?'your':'their'} team of ${n}`:''}</small></span></div></div></div>
-      ${n?`<div class="tlv d2">${groups.map(g=>`<div class="ti tg"><small>${esc(g.r)} · ${g.ks.length}</small><div class="pills">${g.ks.map(pill).join('')}</div></div>`).join('')}</div>`:''}
+      ${n?`<div class="tlv d2">${groups.map(g=>`<div class="ti tg"><small>${esc(g.r)} · ${g.ks.length}</small><div class="pills">${g.ks.map(self?spill:pill).join('')}</div></div>`).join('')}</div>`:''}
     </div>`}).join('')}
 function personPage(k){const self=k===me,{list,roam}=personSpots(k),a=areaOf(P[k].duties[0]);
   const pinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
