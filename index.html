@@ -223,6 +223,34 @@ body.viewing header.top{display:none}
   .who h2{font-size:24px}
   .foot{font-size:15px}.foot img{height:26px}
 }
+
+.lines{margin-top:28px}
+.lines h2{font:800 24px/1.1 Rubik,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.tree{border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 16px;margin-top:14px;background:var(--paper)}
+.thead{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:15px;color:var(--t);margin-bottom:10px}
+.thead span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tlv{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.tlv::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:2px solid var(--c);opacity:.45}
+.tlv.up::before{top:50%}
+.tlv.kids::before{bottom:auto;height:100%}
+.tlv+.tlv{margin-top:6px}
+.tlv>*::after{content:"";position:absolute;left:9px;width:11px;border-top:2px solid var(--c);opacity:.45;margin-top:-1px}
+.tnode{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);text-align:left;cursor:pointer}
+.tnode::before{content:"";position:absolute;left:-13px;top:50%;width:13px;border-top:2px solid var(--c);opacity:.45}
+.tnode b{display:block;font-weight:700}
+.tnode small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
+.tnode.head:hover{background:var(--tint)}
+.tnode.me{background:var(--s);border-color:var(--c);cursor:default}
+.tnode.me b{color:var(--ink)}
+.tnode .mk{font-style:normal;margin-left:6px;vertical-align:2px}
+.tnone{position:relative;font-size:14px;color:var(--mute);padding:8px 10px;border:1.5px dashed var(--line);border-radius:12px}
+.tnone::before{content:"";position:absolute;left:-13px;top:50%;width:13px;border-top:2px solid var(--c);opacity:.45}
+.tcount{position:relative;font-weight:700;font-size:14px;color:var(--t);margin-top:4px}
+.tg{position:relative;padding:8px 10px;border-radius:12px;background:var(--tint)}
+.tg::before{content:"";position:absolute;left:-13px;top:22px;width:13px;border-top:2px solid var(--c);opacity:.45}
+.tg>small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.tlv>*::after{display:none}
+@media(max-width:699px){.lines h2{font-size:27px}.tnode{min-height:62px}.tnode b{font-size:17px}.tnode small{font-size:15px}.thead{font-size:16px}.tcount{font-size:15px}.tg>small{font-size:14px}.tnone{font-size:16px}}
 </style>
 </head>
 <body>
@@ -282,7 +310,7 @@ function badge(k,self,swing){
   <div class="ph">${esc(initials(p.name))}</div>
   <div class="bb"><div class="nm">${esc(p.name)}</div><div class="rl">${esc(d.role)}</div><div class="tm">${esc(d.team)}${d.also?' · also '+esc(d.also):''}</div><p class="cap">${esc(msgFor(d))}</p>
   ${ds.slice(1).map(x=>`<div class="more" style="--s:${areaOf(x).s};--t:${areaOf(x).t}"><span class="rl">${esc(x.role)}</span><span class="tm">${esc(x.team)}</span><p>${esc(msgFor(x))}</p></div>`).join('')}</div>
-  <div class="stub">${lv[0]||self?`<div class="marks">${lv[0]?`<span class="mk">${lv[0]}</span>`:''}${self?'<span class="mk you">You</span>':''}</div>`:''}${ups.length?`<span class="k">Reports to</span><div class="pills">${ups.map(pill).join('')}</div>`:''}${team.length?`<span class="k">${self?'Your':'Their'} team · ${team.length}</span><div class="pills">${team.map(pill).join('')}</div>`:''}</div>
+  <div class="stub">${lv[0]||self?`<div class="marks">${lv[0]?`<span class="mk">${lv[0]}</span>`:''}${self?'<span class="mk you">You</span>':''}</div>`:''}${ds.length>1?`<span class="k">${ds.length} roles at Oppam</span>`:''}</div>
   <div class="acts">${self?'<button class="btn" data-forget>Not you? Change</button>':`<button class="btn y" data-me="${esc(k)}">This is me</button>`}</div>${foot}</article></div>`;
 }
 function renderMine(){$('mine').innerHTML=me?`<div class="mine">Your badge: ${pill(me)}</div>`:''}
@@ -444,11 +472,22 @@ const MAP=(()=>{
 })();
 const firstName=n=>n.split(/\s+/)[0];
 function personSpots(k){const out=[],seen=new Set(),roles=[];P[k].duties.forEach(d=>{const s=spotsOf(d);if(!s.length)roles.push(d.role);s.forEach(id=>{if(!seen.has(id)){seen.add(id);out.push({id,c:spotCol(id),role:d.role})}})});return {list:out,roam:roles}}
+function headDuty(h,d){const hs=P[h].duties;return hs.find(x=>under(x).includes(d))||hs[0]}
+function treeFor(k){const self=k===me,ds=P[k].duties;
+  const node=(name,role,cls)=>`<button class="tnode ${cls}" data-p="${esc(name)}">${av(P[name].duties[0])}<span><b>${esc(name)}</b><small>${esc(role)}</small></span></button>`;
+  return ds.map((d,i)=>{const a=areaOf(d),ups=d.ups.filter(h=>h!==k),kids=under(d);
+    const groups=[];kids.forEach(x=>{let g=groups.find(y=>y.r===x.role);if(!g)groups.push(g={r:x.role,ks:[]});if(!g.ks.includes(x.name))g.ks.push(x.name)});
+    const n=new Set(kids.map(x=>x.name)).size;
+    return `<div class="tree" style="--c:${a.c};--s:${a.s};--t:${a.t}">${ds.length>1?`<div class="thead"><span>Role ${i+1} of ${ds.length}</span>${esc(d.team)}</div>`:''}
+      <div class="tlv up">${ups.length?ups.map(h=>node(h,headDuty(h,d).role,'head')).join(''):`<div class="tnone">${d.pos==='Event Head'?'Leads the whole event':'No reporting head set yet'}</div>`}</div>
+      <div class="tlv"><div class="tnode me">${av(d)}<span><b>${esc(k)}${self?' <i class="mk you">You</i>':''}</b><small>${esc(d.role)}</small></span></div></div>
+      ${n?`<div class="tlv kids"><div class="tcount">${self?'Your':'Their'} team · ${n} ${n===1?'person':'people'}</div>${groups.map(g=>`<div class="tg"><small>${esc(g.r)}</small><div class="pills">${g.ks.map(pill).join('')}</div></div>`).join('')}</div>`:''}
+    </div>`}).join('')}
 function personPage(k){const self=k===me,{list,roam}=personSpots(k),a=areaOf(P[k].duties[0]);
   const pinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const jump=`<button type="button" class="spotlink" data-jump style="--c:${list.length?list[0].c:a.c}">${pinSvg}${list.length?esc(SPOTS[list[0].id].n)+(list.length>1?' +'+(list.length-1):''):'Moves around the venue'}</button>`;
   const note=roam.length?`<div class="roam"><b>${list.length?'Also moves around the venue':'Moves around the venue'}</b>${esc(roam.join(', '))}: no fixed spot during the event.</div>`:'';
-  return `<div class="pg"><div>${badge(k,self,true).replace('<p class="cap">',jump+'<p class="cap">')}</div><section class="where"><h2>${self?'Where you work':'Where '+esc(firstName(k))+' works'}</h2><p class="sub2">${list.length?'Your spot is pinned on the venue map.'.replace('Your',self?'Your':esc(firstName(k))+'’s'):'The whole venue is shaded.'}</p>
+  return `<div class="pg"><div>${badge(k,self,true).replace('<p class="cap">',jump+'<p class="cap">')}<section class="lines"><h2>${self?'Your reporting line':esc(firstName(k))+'’s reporting line'}</h2><p class="sub2">${P[k].duties.length>1?'One for each role, since each role can have a different head and team.':'Who '+(self?'you report':'they report')+' to, and '+(self?'your':'their')+' team.'}</p>${treeFor(k)}</section></div><section class="where"><h2>${self?'Where you work':'Where '+esc(firstName(k))+' works'}</h2><p class="sub2">${list.length?'Your spot is pinned on the venue map.'.replace('Your',self?'Your':esc(firstName(k))+'’s'):'The whole venue is shaded.'}</p>
   <div class="m3" id="m3"></div>${list.length?`<div class="spl">${list.map(s=>`<span class="sp" style="--c:${s.c}"><i></i>${esc(SPOTS[s.id].n)}</span>`).join('')}</div>`:''}${note}
   <a class="maplink" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Full venue map</a></section></div>`}
 const SPOT_ORDER=['reg','arch','helpdesk','stage','sofas','seating','media','lounge','prayer','xygames','decathlon','expo','rc','xplora','lifelab','career','art','food','sponsors'];
