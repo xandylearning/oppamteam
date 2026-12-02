@@ -150,10 +150,9 @@ body.viewing main.home,body.viewing .foot{display:none}
 body.viewing header.top{display:none}
 .spotlink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--c);background:var(--paper);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 .spotlink svg{width:16px;height:16px;color:var(--c);flex:none}
-.m3-lock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap}
-.m3.live .m3-lock{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.m3 .m3-help{display:none}
-@media(pointer:fine){.m3 .m3-help{display:block}.m3-lock{display:none}}
+.m3-me{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);white-space:nowrap}
+.m3-me svg{width:18px;height:18px;color:var(--sun)}
+.m3-help{left:8px;top:8px;bottom:auto}
 @media(max-width:699px){
   body.searching .home h1,body.searching .home .lede{display:none}
   .home{padding-top:8px}
@@ -216,7 +215,7 @@ body.viewing header.top{display:none}
   .m3-lbl{font-size:14px;padding:5px 9px}
   .m3-tools button{width:46px;height:46px}
   .m3-tools svg{width:21px;height:21px}
-  .m3-lock{min-height:50px;font-size:16px;padding:0 20px}
+  .m3-me{min-height:52px;font-size:17px;padding:0 20px 0 16px}.m3-me svg{width:21px;height:21px}
   .sp{min-height:46px;font-size:16px;padding:0 16px}
   .sp i{width:12px;height:12px}
   .roam{font-size:17px;padding:14px 16px}
@@ -431,17 +430,16 @@ const MAP=(()=>{
     ctl.update();bob.forEach((p,i)=>{p.position.y=Math.sin(now/400+i)*1.2+1.2});R.render(scene,cam);
     const w=host.clientWidth,h=host.clientHeight,q=new T.Vector3();
     lbls.forEach(l=>{q.copy(l.p);q.y+=bob[0]?bob[0].position.y:0;q.project(cam);const vis=q.z<1&&Math.abs(q.x)<1.1&&Math.abs(q.y)<1.1;l.el.style.display=vis?'':'none';if(vis){const hw=l.el.offsetWidth/2+6;l.el.style.left=Math.max(hw,Math.min(w-hw,(q.x+1)/2*w))+'px';l.el.style.top=Math.max(l.el.offsetHeight+6,(1-q.y)/2*h)+'px'}})}
-  async function mount(el,list,roamCol){
+  async function mount(el,list,roamCol,label){
     el.innerHTML='<div class="m3-load">Loading the 3D map…</div>';
     try{await init()}catch(e){if(el.isConnected)el.innerHTML='<div class="m3-load">The 3D map couldn’t load. Check your internet connection, then open this page again.</div>';return}
     if(!el.isConnected)return;host=el;el.innerHTML='';el.appendChild(R.domElement);
-    el.insertAdjacentHTML('beforeend','<div class="m3-lbls"></div><div class="m3-tools"><button type="button" data-m3="fit" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" data-m3="all" aria-label="Whole venue" title="Whole venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg></button></div><div class="m3-help">Drag to turn · scroll to zoom</div><button type="button" class="m3-lock" data-m3="lock">Tap to move the map</button>');
-    lock(matchMedia('(pointer:coarse)').matches);size();if(ro)ro.disconnect();ro=new ResizeObserver(size);ro.observe(el);
+    el.insertAdjacentHTML('beforeend','<div class="m3-lbls"></div><div class="m3-tools"><button type="button" data-m3="all" aria-label="Whole venue" title="Whole venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg></button></div><div class="m3-help">Drag to move · pinch to zoom</div><button type="button" class="m3-me" data-m3="fit"'+(label?'':' hidden')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>'+(label||'')+'</span></button>');
+    R.domElement.style.touchAction='none';ctl.enabled=true;size();if(ro)ro.disconnect();ro=new ResizeObserver(size);ro.observe(el);
     cur=list;setHL(list,roamCol);frame(bbox(list),true);if(!raf)raf=requestAnimationFrame(tick)}
   let cur=[];
-  function lock(on){ctl.enabled=!on;R.domElement.style.touchAction=on?'pan-y':'none';if(!host)return;host.classList.toggle('live',!on);const b=host.querySelector('.m3-lock');if(b)b.textContent=on?'Tap to move the map':'Done moving the map'}
-  function show(list,roamCol){if(!R||!host)return;cur=list;setHL(list,roamCol);frame(bbox(list))}
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-m3]');if(!b||!R)return;if(b.dataset.m3==='lock'){lock(ctl.enabled);return}frame(b.dataset.m3==='all'?bbox([]):bbox(cur))});
+  function show(list,roamCol,label){if(!R||!host)return;cur=list;setHL(list,roamCol);frame(bbox(list));const b=host.querySelector('.m3-me');if(b){b.hidden=!label;b.querySelector('span').textContent=label||''}}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-m3]');if(!b||!R)return;frame(b.dataset.m3==='all'?bbox([]):bbox(cur))});
   return {mount,show};
 })();
 const firstName=n=>n.split(/\s+/)[0];
@@ -452,7 +450,7 @@ function personPage(k){const self=k===me,{list,roam}=personSpots(k),a=areaOf(P[k
   const note=roam.length?`<div class="roam"><b>${list.length?'Also moves around the venue':'Moves around the venue'}</b>${esc(roam.join(', '))}: no fixed spot during the event.</div>`:'';
   return `<div class="pg"><div>${badge(k,self,true).replace('<p class="cap">',jump+'<p class="cap">')}</div><section class="where"><h2>${self?'Where you work':'Where '+esc(firstName(k))+' works'}</h2><p class="sub2">${list.length?'Your spot is pinned on the venue map.'.replace('Your',self?'Your':esc(firstName(k))+'’s'):'The whole venue is shaded.'}</p>
   <div class="m3" id="m3"></div>${list.length?`<div class="spl">${list.map(s=>`<span class="sp" style="--c:${s.c}"><i></i>${esc(SPOTS[s.id].n)}</span>`).join('')}</div>`:''}${note}
-  <a class="maplink" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>See every team on the venue map</a></section></div>`}
+  <a class="maplink" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Full venue map</a></section></div>`}
 const SPOT_ORDER=['reg','arch','helpdesk','stage','sofas','seating','media','lounge','prayer','xygames','decathlon','expo','rc','xplora','lifelab','career','art','food','sponsors'];
 let mapSel=null;
 function spotPeople(id){const ds=id==='roam'?ROAMERS:(SPOT_PEOPLE[id]||[]);const roles=[];ds.forEach(d=>{let r=roles.find(x=>x.n===d.role);if(!r)roles.push(r={n:d.role,ks:[]});if(!r.ks.includes(d.name))r.ks.push(d.name)});
@@ -462,7 +460,7 @@ function mapPage(){return `<h1 class="mh">Venue <em style="font-style:normal;col
   <div class="mapgrid"><div class="mapcell"><div class="m3 big" id="m3"></div></div><div class="spl spots" id="spl">${SPOT_ORDER.filter(id=>SPOT_PEOPLE[id]).map(id=>`<button class="sp" data-spot="${id}" style="--c:${spotCol(id)}" aria-pressed="false"><i></i>${esc(SPOTS[id].n)}</button>`).join('')}<button class="sp" data-spot="roam" style="--c:#424a73" aria-pressed="false"><i></i>Moves around</button></div><div id="spotWho"></div></div>`}
 function selectSpot(id){mapSel=id;document.querySelectorAll('[data-spot]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.spot===id);if(b.dataset.spot===id&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})});
   $('spotWho').innerHTML=id?spotPeople(id):'';
-  if(id==='roam')MAP.show([],'#424a73');else MAP.show(id?[{id,c:spotCol(id)}]:[]);
+  if(id==='roam')MAP.show([],'#424a73','Show the whole venue');else MAP.show(id?[{id,c:spotCol(id)}]:[],null,id?'Show this area':'');
   try{history.replaceState(null,'','#map'+(id?'/'+id:''))}catch(_){}}
 
 let listY=0;
@@ -470,7 +468,7 @@ try{history.scrollRestoration='manual'}catch(_){}
 function route(){
   const m=location.hash.match(/^#p\/(.+)$/);const k=m?decodeURIComponent(m[1]):null;const mp=location.hash.match(/^#map(?:\/(\w+))?$/);
   const show=t=>{if(!document.body.classList.contains('viewing'))listY=scrollY;$('page').hidden=false;document.body.classList.add('viewing');document.title=t+' · Oppam Who\'s Who';scrollTo(0,0)};
-  if(k&&P[k]){$('sb').innerHTML=personPage(k);show(k);const ps=personSpots(k);MAP.mount($('m3'),ps.list,ps.list.length?null:areaOf(P[k].duties[0]).c)}
+  if(k&&P[k]){$('sb').innerHTML=personPage(k);show(k);const ps=personSpots(k),self=k===me;MAP.mount($('m3'),ps.list,ps.list.length?null:areaOf(P[k].duties[0]).c,ps.list.length?(self?'Show my spot':'Show '+firstName(k)+'’s spot'):'Show the whole venue')}
   else if(mp){$('sb').innerHTML=mapPage();show('Venue map');const id=mp[1]&&(SPOTS[mp[1]]||mp[1]==='roam')?mp[1]:null;MAP.mount($('m3'),[]).then(()=>{if(id)selectSpot(id)});if(id)selectSpot(id)}
   else{const was=document.body.classList.contains('viewing');$('page').hidden=true;document.body.classList.remove('viewing');document.title="Oppam Who's Who";if(was)scrollTo(0,listY)}
 }
