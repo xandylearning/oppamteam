@@ -115,7 +115,7 @@ body.searching #mine,body.searching #mapBtn{display:none}
 @media(min-width:900px){.pg{grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}.where{position:sticky;top:16px}}
 .where h2{font:800 24px/1.1 Rubik,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .where .sub2{color:var(--mute);font-size:15px;margin:0 0 12px}
-.m3{position:relative;height:340px;border-radius:16px;overflow:hidden;background:#eef1f5;border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);touch-action:none}
+.m3{position:relative;height:340px;border-radius:16px;overflow:hidden;background:#eef1f5;border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);touch-action:pan-y;scroll-margin-top:70px}
 @media(min-width:900px){.m3{height:480px}}
 .m3.big{height:min(64svh,600px)}
 .m3 canvas{display:block;width:100%!important;height:100%!important}
@@ -140,8 +140,29 @@ button.sp[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;margin:4px 0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
 .back:hover{background:var(--tint)}
 body.viewing main.home,body.viewing .foot{display:none}
-.mapgrid{display:grid;gap:18px}
-@media(min-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.mapgrid{display:grid;gap:14px;grid-template-areas:"chips" "map" "who"}
+.mapgrid .spots{grid-area:chips}.mapgrid .mapcell{grid-area:map}.mapgrid #spotWho{grid-area:who}
+@media(min-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"map chips" "map who";align-items:start;column-gap:24px}}
+@media(max-width:899px){.mapgrid .spots{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(16px,4vw));padding:2px max(16px,4vw) 6px;scroll-snap-type:x proximity}.mapgrid .spots::-webkit-scrollbar{display:none}.mapgrid .spots .sp{flex:none;scroll-snap-align:start}.m3.big{height:52svh;min-height:300px}}
+.pbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;margin-bottom:6px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pbar .back{margin:0}
+.pbar img{height:34px}
+body.viewing header.top{display:none}
+.spotlink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--c);background:var(--paper);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.spotlink svg{width:16px;height:16px;color:var(--c);flex:none}
+.m3-lock{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap}
+.m3.live .m3-lock{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.m3 .m3-help{display:none}
+@media(pointer:fine){.m3 .m3-help{display:block}.m3-lock{display:none}}
+@media(max-width:699px){
+  body.searching .home h1,body.searching .home .lede{display:none}
+  .home{padding-top:8px}
+  .home h1{margin-top:4vh}
+  .search{position:sticky;top:0;z-index:5;background:var(--paper);padding-block:8px;margin-top:10px}
+  .where h2{font-size:22px}
+  .m3{height:300px}
+  .lanyard .strap{height:52px}
+}
 </style>
 </head>
 <body>
@@ -156,7 +177,7 @@ body.viewing main.home,body.viewing .foot{display:none}
     <a class="maplink" href="#map" id="mapBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Venue map: where each team works</a>
   </div>
 </main>
-<section class="wrap page" id="page" hidden><a class="back" href="#" id="back">← Back</a><div id="sb"></div></section>
+<section class="wrap page" id="page" hidden><div class="pbar"><a class="back" href="#" id="back">← Back</a><img src="oppam-logo.png" alt="Oppam"></div><div id="sb"></div></section>
 <footer class="wrap foot"><img src="xandy-logo.png" alt="XandY Learning"><span>Oppam · XandY Family Meet</span></footer>
 <script>
 {
@@ -218,7 +239,7 @@ function renderList(){
   const list=D.filter(d=>hit(d));
   if(!list.length){$('list').innerHTML=`<p class="none">No one matches “${esc(q)}”. Try a first name or a team like “Seating”.</p>`;return}
   const words0=norm(q);const score=d=>{const n=norm(d.name);return n===words0?0:n.startsWith(words0)?1:n.split(' ').some(w=>w.startsWith(words[0]))?2:3};
-  const seen=new Set(),top=list.slice().sort((x,y)=>score(x)-score(y)).filter(d=>{const k=d.name+'|'+d.role;if(seen.has(k))return false;seen.add(k);return true}).slice(0,40);
+  const seen=new Set(),top=list.slice().sort((x,y)=>score(x)-score(y)||x.name.localeCompare(y.name)).filter(d=>{const k=d.name+'|'+d.role;if(seen.has(k))return false;seen.add(k);return true}).slice(0,40);
   $('list').innerHTML='<div class="res">'+top.map(row).join('')+(list.length>40?`<p class="none">Showing 40 of ${list.length}. Type more of the name to narrow it down.</p>`:'')+'</div>';
 }
 /* ---------- venue map: layout from the "Oppam 2026" 3D model (Ziyan's design, 10 Nov), units in feet ---------- */
@@ -348,24 +369,27 @@ const MAP=(()=>{
     if(fly){const k=Math.min(1,(now-fly.s)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(fly.p0,fly.p,e);ctl.target.lerpVectors(fly.t0,fly.t,e);if(k>=1)fly=null}
     ctl.update();bob.forEach((p,i)=>{p.position.y=Math.sin(now/400+i)*1.2+1.2});R.render(scene,cam);
     const w=host.clientWidth,h=host.clientHeight,q=new T.Vector3();
-    lbls.forEach(l=>{q.copy(l.p);q.y+=bob[0]?bob[0].position.y:0;q.project(cam);const vis=q.z<1&&Math.abs(q.x)<1.1&&Math.abs(q.y)<1.1;l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((q.x+1)/2*w)+'px';l.el.style.top=((1-q.y)/2*h)+'px'}})}
+    lbls.forEach(l=>{q.copy(l.p);q.y+=bob[0]?bob[0].position.y:0;q.project(cam);const vis=q.z<1&&Math.abs(q.x)<1.1&&Math.abs(q.y)<1.1;l.el.style.display=vis?'':'none';if(vis){const hw=l.el.offsetWidth/2+6;l.el.style.left=Math.max(hw,Math.min(w-hw,(q.x+1)/2*w))+'px';l.el.style.top=Math.max(l.el.offsetHeight+6,(1-q.y)/2*h)+'px'}})}
   async function mount(el,list,roamCol){
     el.innerHTML='<div class="m3-load">Loading the 3D map…</div>';
     try{await init()}catch(e){if(el.isConnected)el.innerHTML='<div class="m3-load">The 3D map couldn’t load. Check your internet connection, then open this page again.</div>';return}
     if(!el.isConnected)return;host=el;el.innerHTML='';el.appendChild(R.domElement);
-    el.insertAdjacentHTML('beforeend','<div class="m3-lbls"></div><div class="m3-tools"><button type="button" data-m3="fit" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" data-m3="all" aria-label="Whole venue" title="Whole venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg></button></div><div class="m3-help">Drag to turn · pinch to zoom</div>');
-    size();if(ro)ro.disconnect();ro=new ResizeObserver(size);ro.observe(el);
+    el.insertAdjacentHTML('beforeend','<div class="m3-lbls"></div><div class="m3-tools"><button type="button" data-m3="fit" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" data-m3="all" aria-label="Whole venue" title="Whole venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg></button></div><div class="m3-help">Drag to turn · scroll to zoom</div><button type="button" class="m3-lock" data-m3="lock">Tap to move the map</button>');
+    lock(matchMedia('(pointer:coarse)').matches);size();if(ro)ro.disconnect();ro=new ResizeObserver(size);ro.observe(el);
     cur=list;setHL(list,roamCol);frame(bbox(list),true);if(!raf)raf=requestAnimationFrame(tick)}
   let cur=[];
+  function lock(on){ctl.enabled=!on;R.domElement.style.touchAction=on?'pan-y':'none';if(!host)return;host.classList.toggle('live',!on);const b=host.querySelector('.m3-lock');if(b)b.textContent=on?'Tap to move the map':'Done moving the map'}
   function show(list,roamCol){if(!R||!host)return;cur=list;setHL(list,roamCol);frame(bbox(list))}
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-m3]');if(!b||!R)return;frame(b.dataset.m3==='all'?bbox([]):bbox(cur))});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-m3]');if(!b||!R)return;if(b.dataset.m3==='lock'){lock(ctl.enabled);return}frame(b.dataset.m3==='all'?bbox([]):bbox(cur))});
   return {mount,show};
 })();
 const firstName=n=>n.split(/\s+/)[0];
 function personSpots(k){const out=[],seen=new Set(),roles=[];P[k].duties.forEach(d=>{const s=spotsOf(d);if(!s.length)roles.push(d.role);s.forEach(id=>{if(!seen.has(id)){seen.add(id);out.push({id,c:spotCol(id),role:d.role})}})});return {list:out,roam:roles}}
 function personPage(k){const self=k===me,{list,roam}=personSpots(k),a=areaOf(P[k].duties[0]);
+  const pinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const jump=`<button type="button" class="spotlink" data-jump style="--c:${list.length?list[0].c:a.c}">${pinSvg}${list.length?esc(SPOTS[list[0].id].n)+(list.length>1?' +'+(list.length-1):''):'Moves around the venue'}</button>`;
   const note=roam.length?`<div class="roam"><b>${list.length?'Also moves around the venue':'Moves around the venue'}</b>${esc(roam.join(', '))}: no fixed spot during the event.</div>`:'';
-  return `<div class="pg"><div>${badge(k,self,true)}</div><section class="where"><h2>${self?'Where you work':'Where '+esc(firstName(k))+' works'}</h2><p class="sub2">${list.length?'Your spot is pinned on the venue map.'.replace('Your',self?'Your':esc(firstName(k))+'’s'):'The whole venue is shaded.'}</p>
+  return `<div class="pg"><div>${badge(k,self,true).replace('<p class="cap">',jump+'<p class="cap">')}</div><section class="where"><h2>${self?'Where you work':'Where '+esc(firstName(k))+' works'}</h2><p class="sub2">${list.length?'Your spot is pinned on the venue map.'.replace('Your',self?'Your':esc(firstName(k))+'’s'):'The whole venue is shaded.'}</p>
   <div class="m3" id="m3"></div>${list.length?`<div class="spl">${list.map(s=>`<span class="sp" style="--c:${s.c}"><i></i>${esc(SPOTS[s.id].n)}</span>`).join('')}</div>`:''}${note}
   <a class="maplink" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>See every team on the venue map</a></section></div>`}
 const SPOT_ORDER=['reg','arch','helpdesk','stage','sofas','seating','media','lounge','prayer','xygames','decathlon','expo','rc','xplora','lifelab','career','art','food','sponsors'];
@@ -374,8 +398,8 @@ function spotPeople(id){const ds=id==='roam'?ROAMERS:(SPOT_PEOPLE[id]||[]);const
   const n=new Set(ds.map(d=>d.name)).size;
   return `<div class="who"><h2>${id==='roam'?'Moves around the venue':esc(SPOTS[id].n)}</h2><p class="sub2">${n} ${n===1?'person':'people'}</p>${roles.map(r=>`<span class="k">${esc(r.n)}</span><div class="pills">${r.ks.map(pill).join('')}</div>`).join('')}</div>`}
 function mapPage(){return `<h1 class="mh">Venue <em style="font-style:normal;color:var(--blue)">map</em></h1><p class="sub2" style="margin-top:8px">Tap an area to see who works there.</p>
-  <div class="mapgrid"><div><div class="m3 big" id="m3"></div></div><div><div class="spl" id="spl">${SPOT_ORDER.filter(id=>SPOT_PEOPLE[id]).map(id=>`<button class="sp" data-spot="${id}" style="--c:${spotCol(id)}" aria-pressed="false"><i></i>${esc(SPOTS[id].n)}</button>`).join('')}<button class="sp" data-spot="roam" style="--c:#424a73" aria-pressed="false"><i></i>Moves around</button></div><div id="spotWho"></div></div></div>`}
-function selectSpot(id){mapSel=id;document.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.spot===id));
+  <div class="mapgrid"><div class="mapcell"><div class="m3 big" id="m3"></div></div><div class="spl spots" id="spl">${SPOT_ORDER.filter(id=>SPOT_PEOPLE[id]).map(id=>`<button class="sp" data-spot="${id}" style="--c:${spotCol(id)}" aria-pressed="false"><i></i>${esc(SPOTS[id].n)}</button>`).join('')}<button class="sp" data-spot="roam" style="--c:#424a73" aria-pressed="false"><i></i>Moves around</button></div><div id="spotWho"></div></div>`}
+function selectSpot(id){mapSel=id;document.querySelectorAll('[data-spot]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.spot===id);if(b.dataset.spot===id&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})});
   $('spotWho').innerHTML=id?spotPeople(id):'';
   if(id==='roam')MAP.show([],'#424a73');else MAP.show(id?[{id,c:spotCol(id)}]:[]);
   try{history.replaceState(null,'','#map'+(id?'/'+id:''))}catch(_){}}
@@ -394,6 +418,7 @@ const close=()=>{if(/^#(p\/|map)/.test(location.hash)){if(history.length>1&&docu
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   if(e.target.closest('#back')){e.preventDefault();close();return}
+  if(e.target.closest('[data-jump]')){const m=$('m3');if(m)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
   const sp=e.target.closest('[data-spot]');if(sp){selectSpot(mapSel===sp.dataset.spot?null:sp.dataset.spot);return}
   if(e.target.closest('a.maplink')){document.body.dataset.fromList=1;return}
   const p=e.target.closest('[data-p]');if(p){document.body.dataset.fromList=1;open(p.dataset.p);return}
