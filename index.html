@@ -163,6 +163,67 @@ body.viewing header.top{display:none}
   .m3{height:300px}
   .lanyard .strap{height:52px}
 }
+
+/* phones: bigger, easier to read */
+@media(max-width:699px){
+  body{font-size:17px}
+  .wrap{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+  .top .op{height:52px}.top .xy{height:30px}
+  .home h1{font-size:42px;line-height:1.02;margin-top:5vh}
+  .lede{font-size:18px;line-height:1.45}
+  .search input{height:62px;font-size:19px;border-radius:14px;padding:0 52px}
+  .search svg{width:22px;height:22px}
+  .maplink{min-height:52px;font-size:17px;padding:0 18px;border-radius:12px;margin-top:16px}
+  .maplink svg{width:21px;height:21px}
+  .mine{font-size:17px}
+  .row{min-height:72px;gap:14px;padding:10px 4px}
+  .row b{font-size:18px}
+  .row small{font-size:15.5px}
+  .av{width:48px;height:48px;font-size:16px}
+  .mk{font-size:13px;padding:6px 9px}
+  .none{font-size:17px}
+  .pbar{padding:10px 0}.pbar img{height:40px}
+  .back{min-height:50px;font-size:17px;padding:0 18px 0 14px;border-radius:12px}
+  .lanyard{max-width:none}
+  .strap{width:52px}.strap span{font-size:12px;line-height:52px}
+  .clip{width:70px;height:24px}
+  .bh{padding:30px 20px 60px}.bh img{height:40px}.bh .dv{font-size:15px}
+  .bh .slot{width:60px;margin-left:-30px;height:11px}
+  .ph{width:108px;height:108px;margin-top:-54px;font-size:38px}
+  .bb{padding:12px 20px 0}
+  .nm{font-size:36px}
+  .rl{font-size:19px;padding:8px 16px;margin-top:12px}
+  .tm{font-size:16px}
+  .spotlink{min-height:46px;font-size:16px;padding:0 16px;margin-top:12px}
+  .spotlink svg{width:19px;height:19px}
+  .cap{font-size:17.5px;line-height:1.55}
+  .cap::before{font-size:48px}
+  .more .rl{font-size:16px;padding:6px 12px}.more .tm{font-size:15px}.more p{font-size:16.5px}
+  .stub{padding:14px 20px 16px}
+  .k{font-size:15px;margin:14px 0 8px}
+  .marks .mk{font-size:14px}
+  .pills{gap:8px}
+  .pill{min-height:46px;font-size:16px;padding:3px 14px 3px 3px}
+  .pill .av{width:38px;height:38px;font-size:13px}
+  .acts{padding:8px 20px 18px}
+  .btn{min-height:52px;font-size:17px;padding:0 22px;border-radius:12px}
+  .brand{font-size:13px}.brand img{height:24px}
+  .stripe{height:10px}
+  .where h2{font-size:27px}
+  .where .sub2,.sub2{font-size:17px}
+  .m3{height:380px}
+  .m3.big{height:56svh}
+  .m3-lbl{font-size:14px;padding:5px 9px}
+  .m3-tools button{width:46px;height:46px}
+  .m3-tools svg{width:21px;height:21px}
+  .m3-lock{min-height:50px;font-size:16px;padding:0 20px}
+  .sp{min-height:46px;font-size:16px;padding:0 16px}
+  .sp i{width:12px;height:12px}
+  .roam{font-size:17px;padding:14px 16px}
+  .mh{font-size:40px}
+  .who h2{font-size:24px}
+  .foot{font-size:15px}.foot img{height:26px}
+}
 </style>
 </head>
 <body>
@@ -171,10 +232,10 @@ body.viewing header.top{display:none}
   <div>
     <h1>Collect your <em>Oppam</em> badge</h1>
     <p class="lede">Search your name to see your role, where you work, who you report to and your team.</p>
-    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Your name, a role or a team" autocomplete="off" aria-label="Search people"><button class="clr" id="clr" aria-label="Clear search" hidden>×</button></div>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Type your name" autocomplete="off" aria-label="Search people"><button class="clr" id="clr" aria-label="Clear search" hidden>×</button></div>
     <div id="mine"></div>
     <section id="list" aria-live="polite"></section>
-    <a class="maplink" href="#map" id="mapBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Venue map: where each team works</a>
+    <a class="maplink" href="#map" id="mapBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Venue map: who works where</a>
   </div>
 </main>
 <section class="wrap page" id="page" hidden><div class="pbar"><a class="back" href="#" id="back">← Back</a><img src="oppam-logo.png" alt="Oppam"></div><div id="sb"></div></section>
