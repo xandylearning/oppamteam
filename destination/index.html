@@ -79,7 +79,7 @@ svg{flex:none}
 
 /* option rows */
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.opt{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.opt{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
 .opt.wide{grid-template-columns:1fr}
 .opt .oi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
 .opt .oi svg{width:24px;height:24px}
@@ -170,10 +170,9 @@ details.fine a{color:var(--mute)}
     <p class="sub">Get off at Kozhikode, station code CLT</p>
     <div class="route">
       <div class="nd"><span></span></div><div class="pl"><b>Kozhikode Railway Station</b><small>Prepaid autos &amp; taxis outside</small></div>
-      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-auto"/></svg></span><div class="lt"><b>Auto, taxi or Uber/Ola</b><div class="stats"><span class="st"><svg><use href="#i-road"/></svg>4–6 km</span><span class="st"><svg><use href="#i-clock"/></svg>15–25 min</span><span class="st">₹70–100</span></div></div></div></div>
+      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-auto"/></svg></span><div class="lt"><b>Auto, taxi or Uber/Ola</b><div class="stats"><span class="st"><svg><use href="#i-road"/></svg>4–6 km</span></div></div></div></div>
       <div class="nd end"><span><svg><use href="#i-pin"/></svg></span></div><div class="pl"><b>Calicut Trade Centre</b><small>Eranhipalam</small></div>
     </div>
-    <div class="tip"><svg><use href="#i-info"/></svg><p>Auto meter: <b>₹30</b> for the first 1.5 km, then <b>₹15</b>/km.</p></div>
   </section>
 
   <!-- BUS -->
@@ -182,7 +181,7 @@ details.fine a{color:var(--mute)}
     <p class="sub">Long-distance buses stop on Mavoor Road</p>
     <div class="route">
       <div class="nd"><span></span></div><div class="pl"><b>KSRTC or New Bus Stand</b><small>Mavoor Road</small></div>
-      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-auto"/></svg></span><div class="lt"><b>Auto or cab</b><div class="stats"><span class="st"><svg><use href="#i-road"/></svg>~3 km</span><span class="st"><svg><use href="#i-clock"/></svg>10–15 min</span><span class="st">₹55–70</span></div></div></div></div>
+      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-auto"/></svg></span><div class="lt"><b>Auto or cab</b><div class="stats"><span class="st"><svg><use href="#i-road"/></svg>~3 km</span></div></div></div></div>
       <div class="nd end"><span><svg><use href="#i-pin"/></svg></span></div><div class="pl"><b>Calicut Trade Centre</b><small>Eranhipalam</small></div>
     </div>
     <p class="or">or by city bus</p>
@@ -190,7 +189,7 @@ details.fine a{color:var(--mute)}
       <div class="nd"><span></span></div><div class="pl"><b>Any city bus stop</b><small>Green city buses</small></div>
       <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-bus"/></svg></span><div class="lt"><b>Bus to Eranhipalam</b><div class="stats"><span class="st">Ask the conductor</span></div></div></div></div>
       <div class="nd"><span></span></div><div class="pl"><b>Eranhipalam stop</b></div>
-      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-auto"/></svg></span><div class="lt"><b>Short auto ride</b><div class="stats"><span class="st"><svg><use href="#i-clock"/></svg>~5 min</span></div></div></div></div>
+      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-auto"/></svg></span><div class="lt"><b>Short auto ride</b></div></div></div>
       <div class="nd end"><span><svg><use href="#i-pin"/></svg></span></div><div class="pl"><b>Calicut Trade Centre</b></div>
     </div>
   </section>
@@ -201,13 +200,13 @@ details.fine a{color:var(--mute)}
     <p class="sub">Calicut International Airport (CCJ), Karipur</p>
     <div class="route">
       <div class="nd"><span></span></div><div class="pl"><b>Calicut Airport (CCJ)</b><small>Arrivals hall</small></div>
-      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-car"/></svg></span><div class="lt"><b>Via Ramanattukara &amp; NH 66</b><div class="stats"><span class="st"><svg><use href="#i-road"/></svg>28–30 km</span><span class="st"><svg><use href="#i-clock"/></svg>45–60 min</span></div></div></div></div>
+      <div class="ln"><i></i></div><div class="lg"><div class="leg"><span class="li"><svg><use href="#i-car"/></svg></span><div class="lt"><b>Via Ramanattukara &amp; NH 66</b><div class="stats"><span class="st"><svg><use href="#i-road"/></svg>28–30 km</span></div></div></div></div>
       <div class="nd end"><span><svg><use href="#i-pin"/></svg></span></div><div class="pl"><b>Calicut Trade Centre</b><small>Eranhipalam</small></div>
     </div>
     <div class="opts">
-      <div class="opt"><span class="oi"><svg><use href="#i-car"/></svg></span><div><b>Prepaid taxi<span class="badge">Easiest</span></b><small>Counter in arrivals</small></div><div class="pr">₹800–1,500</div></div>
-      <div class="opt"><span class="oi"><svg><use href="#i-phone"/></svg></span><div><b>Uber / Ola</b><small>At the app pickup point</small></div><div class="pr">App fare</div></div>
-      <div class="opt"><span class="oi"><svg><use href="#i-bus"/></svg></span><div><b>Bus + auto<span class="badge g">Cheapest</span></b><small>From airport junction, then auto</small></div><div class="pr">₹50–150<small><br>60–90 min</small></div></div>
+      <div class="opt"><span class="oi"><svg><use href="#i-car"/></svg></span><div><b>Prepaid taxi</b><small>Counter in the arrivals hall</small></div></div>
+      <div class="opt"><span class="oi"><svg><use href="#i-phone"/></svg></span><div><b>Uber / Ola</b><small>At the app pickup point</small></div></div>
+      <div class="opt"><span class="oi"><svg><use href="#i-bus"/></svg></span><div><b>Bus + auto</b><small>From airport junction, then auto</small></div></div>
     </div>
   </section>
 
@@ -219,14 +218,14 @@ details.fine a{color:var(--mute)}
       <div class="opt wide"><div><b>From Kochi, Thrissur, Malappuram</b><div class="chain"><span>NH 66</span><svg><use href="#i-arrow"/></svg><span>Ramanattukara</span><svg><use href="#i-arrow"/></svg><span>Bypass</span><svg><use href="#i-arrow"/></svg><span>Malaparamba</span><svg><use href="#i-arrow"/></svg><span class="v">Eranhipalam</span></div></div></div>
       <div class="opt wide"><div><b>From Kannur, Vatakara, Koyilandy</b><div class="chain"><span>NH 66 south</span><svg><use href="#i-arrow"/></svg><span>Bypass</span><svg><use href="#i-arrow"/></svg><span>Malaparamba</span><svg><use href="#i-arrow"/></svg><span class="v">Eranhipalam</span></div></div></div>
       <div class="opt wide"><div><b>From Wayanad</b><div class="chain"><span>NH 766</span><svg><use href="#i-arrow"/></svg><span>Thamarassery</span><svg><use href="#i-arrow"/></svg><span>Kunnamangalam</span><svg><use href="#i-arrow"/></svg><span>Malaparamba</span><svg><use href="#i-arrow"/></svg><span class="v">Eranhipalam</span></div></div></div>
-      <div class="opt"><span class="oi"><svg><use href="#i-p"/></svg></span><div><b>Parking at the venue</b><small>Follow the parking staff</small></div><div class="pr">1,000+<small><br>cars</small></div></div>
+      <div class="opt"><span class="oi"><svg><use href="#i-p"/></svg></span><div><b>Parking at the venue</b><small>Follow the parking staff</small></div></div>
     </div>
     <a class="btn y" href="https://www.google.com/maps/dir/?api=1&destination=Calicut%20Trade%20Centre%2C%20Eranhipalam%2C%20Kozhikode&travelmode=driving" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Start driving</a>
   </section>
 
   <details class="fine"><summary>Notes &amp; sources</summary>
-    <p>Distances, times and fares are approximate and change with traffic. Kerala plans to revise auto and taxi fares from 1 January 2027 (current auto minimum ₹30), so use the meter or agree the fare first. Checked 4 December 2026.</p>
-    <p><a href="https://www.2exhibitions.com/venue/calicut-trade-centre/" target="_blank" rel="noopener">2exhibitions</a> · <a href="https://redcarpetevents.in/venues/india/kerala/kozhikode/eranhipalam/calicut-trade-centre" target="_blank" rel="noopener">Red Carpet Events</a> · <a href="https://en.wikipedia.org/wiki/Transport_in_Kozhikode_district" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.ixigo.com/flights/airport/calicut-international-airport-calicut-ccj" target="_blank" rel="noopener">ixigo</a> · <a href="https://www.inkl.com/news/cabinet-approves-bus-auto-fare-revision" target="_blank" rel="noopener">Kerala fares (2022)</a> · <a href="https://www.onmanorama.com/news/kerala/2026/11/12/keralam-auto-taxi-unions-call-off-strike-fare-hike-likely-from-january.html" target="_blank" rel="noopener">2027 fare revision</a> · <a href="https://erail.in/hi/info/kozhikkode-(calicut)-railway-station-CLT/21536" target="_blank" rel="noopener">erail (station)</a> · <a href="https://en.wikipedia.org/wiki/Eranhipalam" target="_blank" rel="noopener">Eranhipalam (Wikipedia)</a></p>
+    <p>Distances are approximate. Use the Directions button for the live route.</p>
+    <p><a href="https://www.2exhibitions.com/venue/calicut-trade-centre/" target="_blank" rel="noopener">2exhibitions</a> · <a href="https://redcarpetevents.in/venues/india/kerala/kozhikode/eranhipalam/calicut-trade-centre" target="_blank" rel="noopener">Red Carpet Events</a> · <a href="https://en.wikipedia.org/wiki/Transport_in_Kozhikode_district" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://erail.in/hi/info/kozhikkode-(calicut)-railway-station-CLT/21536" target="_blank" rel="noopener">erail (station)</a> · <a href="https://en.wikipedia.org/wiki/Eranhipalam" target="_blank" rel="noopener">Eranhipalam (Wikipedia)</a></p>
   </details>
 </main>
 <footer class="foot"><img src="../xandy-logo.png" alt="XandY Learning"><span>Oppam · XandY Family Meet</span></footer>
